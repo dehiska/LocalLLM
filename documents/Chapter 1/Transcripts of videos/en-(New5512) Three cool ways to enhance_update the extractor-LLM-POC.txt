@@ -1,0 +1,86 @@
+Hi there. I had given
+some thought as to how we might be able
+to take this proof of concept and scale
+it to make it more interesting. And three
+things came to mind. The first is to add more
+fields to the schema. And I think I showed
+you how to do this with the rejects. You
+know, you just went under D, which was
+our dictionary, and we added some more key
+value pairs. Here in the large language model
+we would just and and uh the the large
+language model extractor we would just go to the
+schema and add a few more things so for
+example if you wanted the transmission
+automatic or manual just pop it in here and
+that's the only place you have to update it so
+if you wanted the large language model to
+guess the fuel type is it electric i guess
+maybe you need to add some more detail
+for the fuel type, because maybe
+it doesn't know if it's gas,
+diesel, or electric. The color, the title
+status, the location, all these things can
+be updated here, and you can check on the
+data type. You can even ask Gemini or other
+large language models what you think the
+best data type should be. You just add them
+to the schema, and it will go. My note of
+caution is that you may not want to say that
+these new things are not strictly required.
+These are the most interesting you don't
+want the chatbot to try to delight you and
+make up something just because it sounds good
+right and say like oh it must be color
+their color must exist and that says all right
+i'll just say it's silver to make you
+happy even though it's not true so i thought
+that maybe we could do this um right now to
+add more fields uh second as i was saying
+before with the other rejects, you probably
+want to make a new materialize large language
+model function. And what I would be
+cautious, right now, the outputs from the large
+language model, nothing is happening to them.
+So we could write a new materialize LLM
+function to start to concatenate all of the
+information. And it would be very similar
+to our materialize script that's already
+there we would just have to change the
+folder paths something i'm concerned about
+is that if you start appending old stuff
+and new stuff i think that you might have
+an issue we can try that right now and
+force a test and see if something goes wrong
+if it doesn't then um maybe we have
+nothing to worry about and the last thing
+i would do is i would get rid of
+the reliance on the old JSON-L path. So
+here, you know, the only place that like
+JSON is used, it's like it's doing
+like a split on some old path. They're
+calling it in key. And to me, that is
+just so clunky. So if I were to do this again,
+and as a student, maybe you could try
+this on your own, I would try to generalize
+this a little bit. And if the large
+language model is reading a raw text file, just
+name the output JSONL after the name of the
+text file. There's no reason to jump
+through another hoop and reference an intermediate
+file that really isn't contributing
+to the model. So it's a little messy, but
+when I was writing this, I thought, oh
+my gosh, it's perfect for students because
+they can use it as a learning opportunity
+to make things better. So those are the three
+things I would do. In the next video,
+maybe I think I will go after adding
+some new variables. And as I'm adding the
+new variables, perhaps I will write a new
+materialize script so that it's only grabbing
+the new information, because I'm pretty
+sure as soon as I add a field, materialize
+will break. So I will try to struggle
+through that with you, and we'll see how it
+goes. Come back soon.

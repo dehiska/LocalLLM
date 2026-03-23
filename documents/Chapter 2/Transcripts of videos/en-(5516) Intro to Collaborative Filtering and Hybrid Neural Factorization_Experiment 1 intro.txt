@@ -1,0 +1,160 @@
+Hello and welcome. In this series of
+videos, I wanna prepare you for graph
+neural networks. And before I teach you
+graph neural nets, I wanna teach you
+a wonderful method that is adjacent
+to it. And that's collaborative
+filtering and hybrid neural
+factorization, two sides of
+the same coin, one with just some
+dense layers on top. And recommender systems
+are all around us. When you're on YouTube,
+they're recommending videos for you to
+watch. When you're on Amazon, They're
+recommending products for you to buy, and
+when you're on Netflix, they're serving you
+up content that they think you like, and they
+engage you actively. So I'll show you a
+few methods for how that works. I'll show
+you a few experiments for when things go
+right and where things go wrong and how you
+can fix it, and I'm just excited to share
+this all with you. So here, if you want
+to, there's this video. I've got a new
+best friend, and it's me. And the reason why
+I put that there is because the metric
+that we will use here to find out the
+closest related movies or the closest
+related users from the MovieLens database is
+cosine similarity, vectors that effectively
+point in the same direction. There are
+some variants that I'll talk about through this
+series of lectures, but go ahead and
+listen to that song. It's hilarious, and
+my kids like it too. If you didn't know,
+MovieLens is a very common toy data set.
+And I had actually taken an example
+here, an original notebook from the
+Keras documentation. And I expanded it a lot
+because the original notebook, if you
+check it out, it just fits for like five
+epics. It's very vanilla and it works, but
+it's horrible. The results that you get from
+MovieLens or actually from that documentation
+are only to like get the wheels turning,
+not to get like the world's greatest
+model. So I've put a lot of time into here.
+I've had a lot of math and examples and
+visualizations, and I hope you love it.
+But anyway, Movie Lens is a very common toy
+data set. You have a list of users, you
+have the movies that they watch. So you
+can imagine a flat 2D table, and there's a
+column for the user ID, and then the name of
+the movie, what they rank that movie, and
+the genre that the movie was in. And so
+we're able to actually play with all of these
+in different ways. We'll start with just
+using the user and the movie ID to create
+a model and predict the rating. and later
+will one-hot encode the genre and use that as
+a feature to enhance the model and turn
+it into hybrid neural factorization. But
+it's just a basic movie data set. You can imagine
+it like if someone was looking at mine
+and yours' Netflix history. I'd be user
+A, you'd see all the things I watched in the
+rating, you would be user B, and it would
+have all the movies you watched in the rating
+from that as well. So let's talk about
+just getting it to run, the first thing.
+So we go and we grab the movie lens data
+set, and it has a lot of columns. It
+has a user ID, a movie ID, and we have some
+basic stats here that we can print. So
+there are 610 users who have watched 9,000
+movies, and ratings go for 0.5 stars
+to 5 stars. So we could take the data
+frame and shuffle it. We're going to retain
+the user in the movie as our X features,
+the rating as the Y feature. we go ahead
+and do a 10-90 split and we can create the
+model. So here's where the secret sauce is in
+collaborative filtering and hybrid neural
+factorization. I think you all recall
+what an embedding is from when we did text
+analytics in OPIM 5509. Effectively, an
+embedding is a numeric representation of
+something it is a learned representation of
+something it is a one by n vector so you can have
+an embedding of size five eight ten two
+hundred the more entries in that vector the
+more descriptive you could think of that
+vector and when i talked about it in text
+analytics in 5509 you know we used the example
+of like um king and queen so it'd be like
+are you uh a man or a woman are you uh royal
+or not royal right and and we could imagine
+that different um parts of the embedding
+would correspond to those things like gender
+or you know king or queen or royalty status
+or things like that um you could also
+think of it in terms of a movie you know how many
+ways can you describe a movie is it an
+action movie you know is tom cruise in it um
+Is it a horror movie? Is it a comedy? You
+can imagine that you could have a vector that
+describes each thing where you could have
+some measurement scale. But the thing with
+an embedding is that you just specify the
+size of the embedding and the values of the
+embedding are learned through backpropagation.
+And you can think of it as like the model
+coming up with a 50 -dimensional description
+of your personality. and you know the
+model is going to look at all the data that's
+in there and is going to try to come up with
+these 50 embeddings at a high level in
+this model what you do is you leave this
+one by 50 embedding as like randomly
+initialized and then the model is going to
+update the embeddings as it goes along how
+does it do that well it is trying to it takes
+your embedding for each person in each
+movie, and it is trying to combine those two in a
+dot product to create the rating that comes
+out of the movie. So you can have a picture
+on the left side, you have your embedding
+for the user. On the right side, you have
+your embedding for the movie. And when you take
+the dot product between those two, you're
+hoping that you get a number between 0.5 and
+five stars, and hopefully close to the thing
+that you were trying to predict. So this is
+called collaborative filtering. it is the
+easiest one. Note that there are no dense
+layers here at all. It is just the dot product
+of the user embedding and the movie embedding.
+And you could add the bias later on and
+put a sigmoid on it to put the rating between
+0 and 1. That's because the ratings up here
+were converted to 0, 1 as well previously.
+They did the max minus the min for each across
+the whole dataset. So that is the first
+model that's fit. I need to add one more line
+of code here to update the trainable parameters.
+There should be 50 trainable parameters
+for the embedding, 50 for each embedding
+layer, and I'll add those later. But here is
+what it looks like as the graph. You have
+the user embedding, and it is a learned quantity,
+so you get a 1 by 50 description of each
+person you get a 1 by 50 description of each
+movie take the dot product of these two
+things add them together and you get the rating
+and so the thing that's updated is the embedding
+here in the toy example it just fits
+for five epics and we print the loss function
+and it's still learning but it's not very
+good and i'll go into the experiment one
+results in the next video

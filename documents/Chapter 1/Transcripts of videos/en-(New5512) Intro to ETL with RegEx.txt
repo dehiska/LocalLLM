@@ -1,0 +1,85 @@
+Hello and welcome. Last class, we were
+able to get the scrapers up and running. And
+let's refresh on where we are right now. I
+gave you access to one of my repos. You took
+it and cloned it and then started to customize
+it with a bunch of variables and GitHub
+actions from my guide. So you updated your
+project name, your bucket name, and other
+environment variables, and you were able to
+clone my repo and deploy it with GitHub Actions
+to Google Cloud Platform. And, you know,
+I've been working on this all semester, so
+I have a lot of data here, but hopefully it's
+been a week since you deployed everything
+and you're able to reap the fruits of your
+labor. So check this out. You should have in
+your bucket, and I'll just do this just for
+completeness if you click over here the
+three bars the navigation menu come on down to
+cloud storage and click buckets and then this
+is the name of my bucket that i did for
+class and you should see scrapes and structured
+and scrapes you are going to see a text
+file so here is just a sample text file that
+opens it should be the raw data you know and
+it says there's a jeep wrangler for sale
+and there's all sorts of stuff in here. If
+you were able to, you know, manually go through
+it, you'd be able to transcribe it and say,
+you know, it has 111 ,000 miles. You would
+say that it is a gray car and that it is a
+four wheel drive car. And where's the price? Price is kind hidden. I'd look for
+a dollar sign or something like that. I guess I'll control F and find a dollar sign. Where is it? $19,000 right at the
+top. So it's kind of hidden. So manually, it
+would take me a little bit of time. But what
+we did is we wrote a scraper to grab
+this. And then part two of the scraper, I'll
+bring over my repo, is ETL, which stands for
+Extract, Transform, and geez, need more
+coffee, ETL, load. And so here, under
+Cloud Functions, everyone's familiar
+with the scraper under Scraper Cars.
+And then this is the one I want you to
+focus on for this week. This is
+extractor per listing. And in here, we have
+to figure out how to turn this text
+narrative into something structured. So if you go
+in your bucket and you go under structured,
+for the given date, you should be able to
+see a JSON-L folder. So this data is going
+to be translated from a raw text file that,
+you know, at the first look at it doesn't
+have as much value versus this structured
+data for the same listing. I'll see if I
+can open it right here. And you could see that this is the
+price, $19,900. The mileage is
+$111,000. But look, contact information
+is the make and model. And why is
+that happening? Why that's happening
+is because we've written something called
+a regular expression to sift through
+your raw text file and transform it into
+something structured so that we could use
+it for visualization or modeling a
+little bit later on. So here is where
+the main code lives. It's under myscrapers,
+cloud function, extractor per
+listing. For each function, you have
+a main.py and a requirements. Here
+is the main.py. And if you scroll
+down, you will see right here the simple
+rejects extractors. Rejects stands for
+regular expressions. And I've written
+a notebook for you here called Beautiful
+Soup and Model Updates. and it walks
+you through what a regular expression
+is and how the ETL code works and how
+you might be able to enhance this ETL
+code. So I look forward to showing
+you in today's lecture what a regular
+expression is and how we transform a raw text
+file into something more structured so that
+we could use it for visualization or modeling.
+So come back soon and I'll walk you through
+this next notebook.

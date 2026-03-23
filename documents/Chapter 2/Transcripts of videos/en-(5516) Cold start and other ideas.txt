@@ -1,0 +1,121 @@
+I love putting images
+in my notebooks, and I love
+music. So when I was thinking of
+Cold Start, I was thinking of that
+Cold Heart movie. And I put in this
+image, and it made this new one. I
+noticed, like, it's a different Elton John.
+I showed my wife. She's like, it's a
+different Dua Lipa. And I thought that
+was kind of funny that ChatGPT
+did it. Also, he has, like, a
+diamond here, and it turns into something
+flat up there. I just love how AI
+changes things. So cold starts means like, what
+do I do when I have a new user? So if
+they haven't seen any movies, then I don't
+have an embedding for my user yet. And so
+things you could do are like cluster
+somebody on geography or demographics. So it's
+like, oh, I'm looking for like a middle-aged
+guy in his 30s who lives in Connecticut.
+It's like, here are the movies that those
+type of people watch. You could also just
+like give like the most popular movies
+at the time. And then as they click them
+and watch those movies, they'll start
+to build their embedding and the algorithm
+will get better and better over time.
+When you use Netflix for the first time,
+you probably just get like a smattering
+of stuff. And then after like a few weeks,
+it probably looks like things that
+you enjoy watching. So those are ways that we can do with Cold Start. One other thing that I
+thought was a special topic that I'm
+starting to teach in a lot of my classes is
+um using um using an encoding of text as an
+input so really you've seen that like the
+name of the game is to take an image and
+flatten it down into like a dense layer of
+information you take a time series in like
+a long short-term model and it spins around
+and you just return the last hidden state
+as input to a bunch of dense layers
+similarly you You could get a transformer,
+and we'll talk about transformers later, but
+take that transformer, put in a text document,
+and it will shrink it down into a vector
+of size like 768. You know, you could
+put an entire PDF in, and it will still
+shrink it down into one vector of like 1 by
+768. So I put in just, like, some dummy Toy
+Story stuff, right? And I created
+the embedding, the 1x768
+embedding vector. Here are the first
+10 values, but I think it's always
+good to see it as, like, a
+reshaped matrix. So I took that 768,
+and I just, like, made the dimensions
+a little easier to see so it wasn't
+just a giant bar. It was actually, like,
+a nice plot like you see here. And these
+are the embeddings that is learned,
+this 768 vector from this simple two
+-sentence document. And so what you could
+do here is if a movie doesn't have any
+neighbors, what you could do is feed it
+the plot. And then you could do some clustering
+or cosine similarity based on this vector.
+So that's just another way you can
+enhance your model or use this to solve the
+cold start problem. I also wanted to tell you
+about an application that I had with
+this. I have a paper under review and under
+revision on collaborative filtering for grade
+prediction. So I have a spreadsheet of
+my advisees. I know what their name is.
+I know what classes they took. And I know
+what their grade was. And we didn't want just
+like a straight grade prediction model.
+We wanted to put it through a use case of
+like helping an advisor keep tabs on a student
+that might have trouble in a class.
+And so we made it a binary
+classification problem. We wanted to predict
+like, will you get like a B or better
+or are you getting a B minus or below
+in this class? And we actually found
+that the model did have some skill. We
+learned embeddings for each student, embeddings
+for each class. And then we could predict
+like which classes they would do well
+in, which classes they would do poorly in. And
+I have to imagine that we should just let
+this rip at UConn too. The way that we solved
+the cold start problem is that we forced
+them to do two years of prereqs, and then
+we looked at their junior and senior year.
+So that way we built an embedding off of
+their first two-year performance. In the
+future, we could do like sensitivity
+analysis to show how the embedding for each
+student would change. Like if they did well in
+their junior classes, do they do amazing
+in their senior year? Or like maybe they're
+good their first two years, they fall
+apart in their junior year and then maybe
+come back or fall or do worse in their senior
+year. I don't know. I think tracking the
+embeddings for a student and maybe even
+seeing it in like a dashboard could be kind
+of trippy and exciting. So we'll see if UConn
+takes me up on that for grade, a class
+recommendation or like an advisor support tool
+to intervene. if it's like hey this person's
+like not so good with the quantitative stuff
+and I saw they signed up for multivariable
+calculus next semester. Maybe I should
+check in on them, see how calc is
+going this semester. But anyway I'm excited
+to see what you all will do with this.
+Thanks for watching.

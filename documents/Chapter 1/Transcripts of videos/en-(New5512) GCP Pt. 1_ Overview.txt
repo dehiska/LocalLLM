@@ -1,0 +1,149 @@
+Hello, hello. Just another day
+bringing up my course materials. This actually
+is one of my favorite lectures and I hope that
+you enjoy it too. So when I was going to
+redevelop my grad data science class, I wanted
+to make a cool example that was inclusive
+of unstructured data. So it's text data. I
+wanted to have web scraping and I wanted to have
+like analytics at scale where I could
+have my students run something in the cloud
+reliably and then give them enough of a
+skeleton where they could customize things. And
+I have been working on this for weeks with one
+of my research scholars, Rohit Akol. And he and
+I have been learning all the ins and outs of
+Google Cloud Platform and whereas like we're
+good like modelers and data wranglers
+learning a new cloud environment posed some
+challenges but we started with Google Cloud
+Platform because we were told that it's the
+one that changes the least a lot of like
+keyword arguments like in other cloud providers
+change all the time and I was told that GCP
+was the most stable so that's why I went And
+I was also thrilled because, you know, my
+life runs on Google between Gmail and CoLab
+and all these other things. So I was excited
+to learn Google Cloud Platform. You'll see
+I have two different web browsers open on
+the screen because, one, I wanted to use a
+different Gmail account to get the free
+credits. And so I have two different
+browsers open. You might want to do
+something similar. If you've already used
+your free credits, just make a new Gmail
+address and open up a new Chrome browser,
+you're ready to rock. What I want to show
+you is that we have this GitHub repo with
+all sorts of wonderful stuff. These are
+our Cloud Functions. We're actually going to
+go and scrape Craigslist with the Scrapers
+Car functions. It has a main and a
+requirements file in here, and then we extract
+it with a beautiful soup. We read the text
+file. We also have a cool large language
+model example. I used Vertex AI to essentially
+prompt engineer and say, you know, you
+are a data scientist, pull out the make
+and model of the car, store it in a nice
+format. I have all that prompting done
+in here and then I materialize it in
+one giant database, which is just a CSV
+file to keep things simple. and then I
+train a model on all the information from past
+history and I predict the cars for today.
+That's essentially what this script does. Our
+goal is to have you clone these materials
+and then I want you to follow my guide which
+is pretty comprehensive and I'm hoping that
+when you do this you know you are just
+going to copy paste all of the stuff in here.
+You'll edit these then everything else is just
+copying the permissions which we found was
+the hardest part of this whole thing and
+so i will do a little bit of this and get
+you up and running and then i'll show you at
+the end that i have a bunch of green check
+marks so if you look here i don't know if
+you ever had like um online math homework
+and you get a check mark if you got the problem
+right but you'll see here is us deploying
+our code to google cloud platform and if
+you get a green check mark for all of them,
+they'll pop up over here. So I'm going
+to start at the very beginning. I'm going to
+go to cloud.google.com. And your goal for
+right now is just to do what I do and
+get your scraper running. And then
+on the hour, every hour, it should be
+scraping Craigslist. And I'll show you
+it in a second. And you should be
+able to see these cars being grabbed
+and all of their text descriptions.
+If you wanted to enhance it, maybe
+you could grab the pictures as well.
+There's so much opportunity to use
+this example as a base. So first things
+first, you need to go to cloud.google.com
+and it says, welcome Dave. And I have gone
+ahead and clicked up here and made
+a project and I'm calling it, I'm going
+to use this one called MyScrapersDWW05002.
+That's my net ID. And I'm i do
+since i'm in this original one i
+just want to show you what the data
+looks like so when it's up and
+running you will have your bucket where
+you're storing things i named my bucket after
+my project just keep things simple scrapes
+i think are the raw text files and so if
+i sort this by name i should see the most
+recent cars right here right now and
+i bet if i scroll to the bottom maybe i'll
+see the most recent ones so this will say
+it's a 2016 mercedes -benz i wonder if
+there's a 2016 mercedes-benz somewhere
+here there it is there's the 2016 mercedes
+-benz is it 10 885 there's me and by
+the way here's Rowett here's Rowett right
+here he helped me write these materials I am
+forever indebted yeah so here it is uh you
+know this is very messy but then we have
+beautiful soup that will go ahead and
+take this file which is like 789 ends in a
+153 I can go over here to my structured
+data, and for all of these, if I sort them
+from new to old, you can process them
+as JSON files. So here's that
+Mercedes ones that gets all cleaned up, and
+it does an okay, right? It's a
+Benz, a CLA Benz. That's kind of
+cool. Here's the mileage, here's
+the price, and the year. It does a
+decent job with it. So your GCP
+and your bucket will update like
+this, and you will also see
+under services, Cloud Run Services,
+you'll see your five functions that are
+living here on GitHub. All your code
+lives here on GitHub, and then
+with GitHub Actions, it deploys all
+the code here. So I'm not going
+to show you all the ins and outs of
+Google Cloud Platform in this class, let
+alone this week. But I will have
+you do what I do and deploy
+the scraper. And quickly, you will
+be so excited that I think you'll kind
+of teach yourself and noodle around
+and try new ideas. And like, you're going
+to be a pro at web scraping and running
+models at scale. So I will pause this
+video and start from the beginning. I'll
+clone this repository. I will have my new project
+up and then I will start to run all
+these permissions and we're hoping
+that we end up with five green checkmarks
+at the end. Thanks for watching and
+let's keep going!

@@ -1,0 +1,80 @@
+from B-swarm to
+dependents. So with the B-swarm plot, you
+are looking at how different features
+are affecting the model at a global
+scale. Here, we can dial it in a little bit
+more to be feature specific to show a
+type of dependent. So as SHAP goes up, how is my model treating
+this data? So it really will unpack this
+top one, like median income. And we should
+see a linear trend here. And in fact,
+we do. So with a SHAP dependence, similar to
+a feature dependence, we're looking at the
+standard deviations of median income. And
+you could see that when median income is
+low, SHAP is low. So if you are in a poor
+neighborhood, the model is going to say that
+it is making a lower prediction for your
+house price on average, and each dot is a
+row, an X test, and this is just a very
+simple plot with one dimension. Later on, the
+SHAP package likes to layer in a bunch of
+extra information, but I wanted to strip
+some of that away so that it would look like
+a partial dependence plot. So this makes
+sense, though. You have some, like, plateauing
+in the SHAP value as you go up, and
+you see the data is concentrated here in
+this region of the graph. Schaap likes to do
+an auto color. And so here I said I wanted
+to look at median income and it automatically
+went to go find like the most interesting
+feature that it could color the dots
+by. So this is the same exact plot, same
+data, but now we have this extra dimension
+of house age. And you can see that
+there's a gradient here. um up here you know
+um as median income goes up it looks
+like our house age value also goes up
+and it looks like the shap value also goes
+up so you have these three nuggets of
+information within this dependence plot
+and it tells you how your model is fitting
+and then gives the context of this
+extra house age plot. While the SHAP package picks an automatic color, I like to have more
+control over my model diagnostics. And so
+I wanted to look at the SHAP plot for latitude
+and the interaction index is going to
+be the longitude. And, you know, if I
+switch this, I bet it would look like the
+state of California. Maybe I'll do that
+a little bit later. But here we have the
+latitude values from negative to positive,
+standard deviations away from the mean,
+and you see that as you have a negative
+latitude, which means you're going to
+the coastline, your SHAP value for latitude,
+the contribution to house price from
+latitude, goes up. And as you go inland,
+it looks like your SHAP value is going
+down, which means that if you live in the
+mountains and in the desert your house price
+is lower versus if it was on the coastline
+and it's covered by this longitude so
+we could see that a lot of these inland
+houses are at negative longitude versus um
+and maybe there's like one outlier here
+for la or something like that. But here,
+these are your longitude, northern longitudes
+that are probably near San Francisco
+and things like that. And so maybe
+there's a lot of activity up there.
+I'm not sure. But I wanted to show
+you these three flavors of dependence plots.
+So you can be just looking at median
+income in SHAP or you can auto color and
+have SHAP pick the most interesting thing
+for you or you could specify which one
+you like. So that's enough for this one
+and we'll get to the waterfall plot which I
+think is my favorite.

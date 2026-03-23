@@ -1,0 +1,98 @@
+Three flavors of mileage. So when I was
+building this thing, I kept getting
+bugs, and so I kept adding logic to
+make things better. And perhaps you could
+even make my initial code better as an
+exercise on your own. So let's see
+the three things that we're doing
+with mileage. So mileage lives
+here in main.py, mileage variance.
+There are three different variants
+that we could try to add to
+the dictionary. And that's a
+different notebook. First, we say none,
+I couldn't find any mileage. And then we
+say our first one is to look for words like
+mileage or odometer. So we're doing a non-capturing
+group on the words mileage or odometer.
+And then it will be a space, any spaces
+that might be between. And then after
+that, you might have a colon or dash.
+It's optional. And then you may have
+some white space, possibly. And then you
+are going to return all of the digits and the
+commas to the right -hand side of that until
+you bump up against another word. And
+then you will format it, or for the text,
+you can ignore capital M's, lowercase m's, or
+things like that for mileage. So that's
+how this thing works. In our example,
+let's see if we can find the words
+mileage or odometer in that example. I think
+we did see them. It said odometer. so it probably did
+a keyword search on odometer that's how
+this regular expression worked and it returned
+all the numbers after it notice it didn't
+return pink color or anything like that
+because there was another word boundary that's
+the first attempt however sometimes
+they don't say things like mileage or odometer
+they might just say some number and it's
+implied that that's the mileage. You know,
+obviously it's not going to be the price.
+If someone says 35k miles, then obviously
+it's miles. If it's dollar sign 35k, then
+that's the price. So let's try to see if
+we can get this with a lingering word at the
+end of the expression. So here's one that is just
+looking for simplified numbers. So they use
+this K in place of 10,000. And what it's
+doing is it's searching for a number that
+maybe is a whole number or has a decimal in it.
+So here's the period. So it's a number.
+And then after the number, you might find
+a period and then some more numbers after it.
+You'll have a little white space. And then
+you're looking for K. And the optional
+spaces are around it. And then it'll
+say things like MI, mile, miles. And I suppose
+you could update this, you know, if it was
+European or something, you could put KM for
+kilometers. And if that exists, though,
+you'll take it. And since it has a K,
+you'll multiply it by 1000. So that's the
+actual number of miles. So 80K is 80 times
+1000, 80,000, so on and so forth it stores
+it as an integer and if nothing was found
+in the first attempt then it will be
+overwritten with the second attempt here so if
+mileage is none after that first attempt now
+you're going to override it with m2 which is
+searching for um numbers with a k at the end
+or miles at the end the third try that
+comes here is a plain x miles type of style
+So we're looking for a number, possibly with
+a comma in it, and the word miles or mile or
+something else. So the first one here didn't
+say miles after it. The second, it started
+with mileage or something like that
+and had the numbers. Now we want to have
+miles at the end. And so it's looking
+for three numbers. Then it's looking for
+possibly a comma. and then it's looking for
+um another three numbers so this is like one
+to three numbers this is just three numbers
+so this would be like 1,500 versus it could
+also be 150,000 it would catch both of these
+and then it would be followed by a space
+possibly and then it would be followed by the
+word mi mile or miles and maybe some people
+would just put m even though it means meters
+you know it's just people on craigslist
+writing a bunch of stuff so you see how you could
+possibly update this third regular expression
+or even make a fourth one to catch some
+other stuff i'd love to hear what you have to
+say but that concludes this video on three
+different flavors of regular expressions
+for getting the mileage

@@ -1,0 +1,119 @@
+Okay, so it's not so
+bad fitting a neural network model with
+epistemic uncertainty because all you need
+to do is spin up a for loop, say how many
+times you want it to spin with dropout
+activated, collect those predictions, get the
+mean and the standard deviation, and now
+you have the raw 30 passes, stochastic
+passes, And you could also calculate a confidence
+interval because you have a mean and
+a standard deviation. And I want to note
+here that what we've calculated over here
+is the epistemic part of the uncertainty.
+And this is the uncertainty that comes
+from our model, right, actual versus
+predicted, versus over here, the aleatoric.
+We'll spin this up next week, and we'll
+actually be able to come up with a term, a
+variance term, for the noisiness of our data.
+So this first term that we're calculating
+this week is the epistemic term. It
+tells you how noisy is your model, how
+anxious is your model. And the aleatoric
+will tell you, you know, no matter
+what, the process is just noisy here for
+this data point. And so we're only focusing
+on this point. Effectively, it's
+a neural network and a for loop
+with dropout. And when we have
+these probabilistic models, when we come
+up with a distribution, I'll go to the top
+image for a second. Whenever we have a
+distribution for these things, what you
+want to look for is the width of the
+confidence interval and whether or not the
+point was captured. This is called
+coverage. It's called different things
+in different branches of statistics
+or engineering. But one way you could
+call it is coverage probability and then
+exceedance probability, which would be one
+minus the coverage probability. And so
+you always want to have a network that
+in a 95% confidence interval, 95% of
+actual values should be encapsulated in the
+predictive distribution. that's test number
+one. Two, you want to make sure that
+you're shrinking the size of that
+distribution. Clearly, you know, the blue is
+better than the red. The model was more
+confident for row 27 than it was for 82.
+And so there are all sorts of diagnostics
+that we could do to kind of dial this
+in and get it right. I'll bring you over to
+this coverage part of the notebook. And for
+coverage, we are going to take Y test and we
+are going to calculate confidence intervals
+for Y test with Gaussian and empirical
+standard deviations. And so our epistemic mean,
+this is at a global level. You're hoping
+that in this confidence interval at a high
+level, all observations should be within the
+mean and standard deviation of what the
+model is giving out. And we see that the Gaussian
+model is covering about 71% of the uncertainty,
+and the empirical that comes from
+specifying the 2.5 and the 97.5 of the distribution
+covers about 67%. But this is okay,
+right? Right now, we should not really be
+hitting the 95% because we only have part of the
+noise signal. This is the noise coming from
+the model, not the noise coming from the
+data. So don't despair just yet. This is still
+a decent model. But even still, there's
+things that we can do to get this to fit
+better. Just looking at epistemic, why don't we
+look at different dropout rates? And what we
+should see is that as dropout gets larger,
+the information passing through your network
+should be less, hence your model should be
+worse, versus a model with a small dropout
+should be able to learn a lot of information
+compared to the 0.9. So actually what you
+could do in the real world is specify a
+dictionary of dropout rates, use dropout rate as
+an input into the model, and run it. And I
+have this here for you. So we'll run our
+model, and actually the way that I've coded
+this, I believe it will store all of these models
+in model bank, which is a dictionary, and
+you should be able to retrieve the weights
+and specify whatever model you want to use.
+And in this example, we're looking for a
+trade-off between R -squared, MAE, and
+coverage. Coverage is the amount of values that
+are lying within that 95 % confidence interval.
+And you can see that as my model is more
+uncertain, my coverage is going up, but my R
+-squared is going down. Conversely, if I'm
+really good at making a point estimate, my
+confidence interval is going to be too small
+because my my network is not so interesting
+and so there's this goldilocks moment that
+happens between low dropout and high dropout
+that you actually have to tune for where
+you're maintaining a lot of the signal
+and your intervals are wide so here it's like
+these are effectively all the same thing
+but i'm able to cover a lot more predictions
+so i'd go with like mc50 so i could rerun
+my model which i think was like 10 or
+20 drop out i'm going to pick this final one
+and then i'm ready to understand um i i
+have a good model for the epistemic uncertainty
+and then i can turn it over to shap and
+say you know where is my model confused
+and that's the most exciting part of this
+all is tying it back to shap so we'll cover
+that in the next video

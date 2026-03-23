@@ -1,0 +1,114 @@
+Okay, here comes
+experiment three. Before it was just
+like collaborative filtering and you were
+doing the dot product of an embedding for the
+user in the movie. Now we're going to add
+the genre, a one-hot encoded vector of
+the genre. And so you have this 1x50 embedding
+for the movie that is learned, a 1x50
+embedding for the movie that is learned while
+the model fits. And then you're going to
+have this static vector of one-hot coded
+genres. So we can go ahead and grab the
+genres and one-hot encode them, and then I could
+show you one for two movies, Toy Story and
+Jumanji, both kids' movies from the 90s,
+but one is animated and one is not. And
+they say that Toy Story is more of a comedy,
+and it is, versus like Jumanji is more of
+an action movie, or I guess they put it as
+adventure, and for children and fantasy,
+versus Toy Story is also animated and a
+little more comedic. So you can imagine that
+next to your 1 by 50 vectors for each
+embedding, you now have this, oh, I wish I knew
+the size right away. It looks like 15 or
+so, but I actually have the printout
+here of the model. Let's see. Embedding, embedding. It must be 20
+because you have a 50 embedding, a 50 embedding,
+and then this is 120 because it's 50
+plus 50 plus something has to equal. 120.
+So it's 20. You have 20 different genres.
+And if you look at the genres, it says
+it down here. It's 20. How does this network
+actually work? So we'll call it a hybrid
+recommender net, or you could call it hybrid
+neural factorization, or you could just
+call it a recommender net. But we're going
+to still use embedding size equals 50. You
+see we're creating an embedding for each
+user and each user and for each movie embedding
+and these are learned there's some batch
+normalization to just smooth things out as
+the information is passed so it always
+has like a mean of zero we have some we have
+some concatenation that happens with the
+genre vector and that happens right here and
+so this concatenated input goes into a
+dense layer with some dropout dense layer,
+dropout, and then it's done. What are those
+layers? Well, you specify them here. It goes
+into a layer with 64 hidden units, and it's
+got a regular riser to smooth it out a
+little bit. That's fine. Here's another one, 32 hidden units. There's
+dropout in between, and then you have the
+sigmoid activation function. And just
+a refresher, you might be like, sigmoid,
+aren't the ratings from 0.5 to 5? At
+the very beginning, we normalized them by
+the min and the max, and so everything
+is from zero to one. And we go and we build
+the model. There's no cosine similarity
+here. It's just binary cross entropy
+because you're trying to predict things
+between zero and one. And the model runs
+with early stopping, patience of five. I
+put in this reduce learning rate on plateau.
+So if your model's not learning anything,
+then it shrinks the learning rate so
+that it's a little more um um slower and
+find smaller patterns right and smaller weight
+updates very small learning update to
+really force your model to keep going gradually
+down the hill so it doesn't like spike up
+quick uh ran it for 100 epics here are the
+callbacks it's nice to have both early stopping
+and reduced learning and in actuality it's
+like you should always have this why wouldn't
+you have early stopping in any model
+and reduced learning rate should just kind of be
+stock you see how the learning rate keeps like
+halving 0.002 0.0001 right oh see it's to
+the negative five the negative six learning
+rate keeps going down down down loss keeps
+going down as best it can and then it calls
+it quits trainable parameters you have a
+million 0.1.5 million trainable parameters
+total parameters 526 are learned, 240 are not
+learned, and then looks like we have a lot of
+optimizer parameters. And you can see
+the breakdown over here, the
+optimizer parameters must be behind
+the scenes. Here's what the, this
+is just like some magic to make the graph. Fuse it all together,
+stick it into a bunch of dense
+layers, we're out. Lost curve looks
+pretty good, got about here and
+then it gave up. you might be able
+to do even better and so if you
+want to find these are the
+recommendations for user 424 but I care more about
+Toy Story so looking for the closest movies
+to Toy Story now that we've kind of
+included the genres as one hot encoded
+information Woody's smiling because the most
+similar movies are Toy Story and Monsters Inc
+and Moana and Anson yeah it found like
+the animated Disney click and it found
+embeddings too. So even within there, it looks
+like it found a lot of good Disney movies.
+So our model works. There are a lot of
+other things to consider and I'll save that for
+the next video. Cold start is the most
+difficult thing and I'll show you how to address
+it moving forward.

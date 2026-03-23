@@ -1,0 +1,105 @@
+Welcome back.
+That took a minute to run. So let's
+look at the output for our
+Shep B-swarm plots. At a global level,
+you see that latitude and longitude are
+big drivers of the prediction with
+extreme values of latitude and longitude.
+In this case, seeming to decrease
+the house price. As population goes
+up, you see like a negative result in
+dollars. And as income is low, your house
+price dollars go up. And as income goes
+up, you get a higher house price where
+there's bigger spread. There's bigger
+influence where it's tighter to the
+middle. It's less of an influence on the
+mean prediction. It's a different
+story, but related for the types of doubt. So
+here it's our model. Our model with such
+big values here, this is meaning that
+we probably have some coverage gaps. And
+here we have income, you know, the model
+not necessarily knowing what to do
+with certain values of income versus the
+aleatoric noise. It says that, you know,
+bedrooms overall, it's just like I get
+confused with bedroom. It says I'm not really
+sure what to do with like a big number of
+bedrooms sometimes. And you see that same
+here with population. It says for the
+same population, for different houses, I
+also get confused. Of course, there's
+latitude and longitude, but this is more like
+your data is noisy for bedrooms, so I
+don't know. Maybe it's like instead of
+bedrooms, maybe it should be bathrooms, like
+you need more data. And here, maybe it's
+more you need to like tune your model
+a little bit more. We also have the
+dependence plots, which are exciting. and so here
+um we have this is the same as we saw in
+previous weeks for median income and you can
+see that as you know median income goes up
+your shap value goes up but what we see here
+is that the model tends to have trouble uh
+as income goes up the shap value uh for income
+also goes up so So your model is a little
+bit confused versus maybe it does a little
+bit better for income. Income was kind of
+stable overall, and there was a good
+relationship. So it says here, you know, for
+some of the smaller incomes, it doesn't
+know what to do, but maybe there's not
+as much uncertainty. But over here, as
+income goes up, maybe that data point is
+kind of weird. And so maybe you need
+some more data there. I like to look at the individual rows as well. And so let's come
+on down here. This was a little bit
+like I had like min -max scaler and standard
+scaler. So I had to put in some
+stuff with the large language model just
+to make sure that we are using the min
+-max scaler for Y. And I do my
+forward passes. And I can find
+the row with the highest uncertainty. And it's row 2, 3, 6, 4. And that row should come
+here in the waterfall. So like, what is
+driving the prediction of this house, which
+is $430,000? Well, it looks like occupancy
+and bedrooms are high. And so that's where
+the difference is between a baseline
+house and this predicted house. These are big
+drivers, but it looks like the population is
+also very high, a value of 4.6 in standardized
+units, number of standard deviations.
+So it's like positive 4 .6 standard deviations.
+That's an extreme value of population.
+and since um it's a very busy area maybe it's
+coming down and it's also a poor area and
+so that's driving down the prediction uh and
+how sage is is bumping it up a little bit
+so that's the story we see of like how did
+it make its prediction the question is is
+it confused about any of these things and
+so when we look at the doubt we could see
+that um for epistemic uncertainty it's really
+not sure the model's not sure what to do
+with this value of population and i think
+that agrees with what we see in the beesworm plot
+doesn't for epistemic uncertainty doesn't
+that one pop up let's see population yeah
+it's kind of look at the spread for epistemic
+it really doesn't know what to do with
+it necessarily and let's look at the other
+type of uncertainty uh population yeah the
+data noise, the data itself is just noisy
+for population and bedrooms and latitude.
+Those are the reasons why the model is
+confused for this type of uncertainty. It's maybe
+you need some more data on population,
+bedrooms, and latitude, maybe some more descriptors.
+These are always kind of like fixed
+effects for latitude and longitude, so no
+wonder why they get a little funky sometimes.
+Let's bring it back to the uncertainty
+table in one more video.

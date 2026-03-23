@@ -1,0 +1,90 @@
+All right, two more
+brief teachable moments. First, I realized
+that in my materialize code, I overwrote the
+materialize master. Materialize master LLM
+didn't come up, and that's because I made
+a goof in the YAML, and I told it that
+the cloud function name was just
+materialize master, not materialize master LLM.
+And so that's why if I go to materialize,
+I said the function name originally was
+just materialize master not dash LLM. And so
+I'm going to redeploy both so that I'm
+not overwriting it. So I will do that.
+And then second, I realized in my materialize
+script when I went over here that the source
+says to only return these columns.
+and since I added transmission I'm gonna
+have to update that too. So a good teachable
+moment I can go to code cloud function and in
+the materialize master llm we're gonna have
+to add transmission. So I added that and it looks like
+everything else is just inherited so that's
+should be like all good but I'm gonna have
+to redeploy all this stuff and then I'll
+show you the outputs and And hopefully,
+if I did it right, we'll be able to have
+all of the columns for what we'll have the
+large language model extract transmission,
+and then we'll be able to materialize all of
+the outputs. And then we should be able
+to compare it to the rejects data. But I'll
+pause until it's ready. All right. It looks
+like these things are going. So to double
+check, materialize master should only reference
+materialize master. I made a mistake and I
+said the cloud function was called materialize
+master, which was a bummer, but I think I
+caught it just in time. And so here it doesn't
+say transmission. And it looks like it's
+reading structured prefix, and then
+it's looking for the run ID and the JSONL.
+It's totally fine. This one says
+JSONLLM. LLM. I'm going to have to
+double check that to make sure I
+didn't goof it. And then materialize
+master LLM should materialize
+the LLM data. Let's go check that. Go to source. This one says transmission,
+which is good. this one says yields a JSONL one profile and so maybe I think in
+materialize master I still have one
+more edit that I have to make
+to that old one but that's
+totally fine so I think it's I'll have
+to check it a little bit later but either
+way if I have this materialize master LLM I
+should be able to do test and it should read
+all the files that's the moment we've all
+been waiting for and now I haven't run the
+extractor LLM and all the old files and so
+transmission might be missing but I could in theory
+rerun it later and start and and get that
+I just don't use all my tokens and so i'm
+just going to take it from here i'll pause it
+and then we'll inspect the output of the llm
+materialize and see what happens all right
+and look listings master llm i have no idea
+what's in there 66 kilobytes let's open it
+in the transmission column it made a place for
+it but it looks like it's largely empty
+probably because you know it really hasn't been
+called yet but in the future I bet it'll get
+filled in and here is all of the LLM data and
+you know my favorite one price versus
+mileage if I insert this and we can put
+it on a log scale to make it pretty
+that actually looks like a little
+bit tighter. And if we look at the
+make and model, it's not contact
+information. It's still a little bit dirty.
+The makes look very good. And we could
+format them so that they're all uppercase
+or lowercase. But I leave that to you
+as an exercise for now. So I hope you
+enjoyed materializing all of the LMM
+data. I'm curious about this
+transmission field. And, you know, as it
+runs uh later today i bet it'll populate and
+if it does i'll show you what it looks like
+if not another time but thank you for
+watching and uh happy customizing and enhancing
+of that llm extractor

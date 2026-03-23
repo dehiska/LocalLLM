@@ -1,0 +1,44 @@
+# ============================================================
+# Dave-GPT — Full Requirements (Spec 1 + Spec 2)
+# ============================================================
+# Install all at once:
+#   pip install -r requirements.txt
+#
+# NOTE: Also install ffmpeg system-wide (NOT via pip):
+#   Windows: winget install ffmpeg
+#   Or download from https://ffmpeg.org/download.html
+#   Test: ffmpeg -version
+# ============================================================
+
+# ── Core ML ──
+torch
+transformers
+sentence-transformers
+faiss-cpu
+
+# ── Document extraction ──
+pymupdf4llm
+faster-whisper
+pysrt
+webvtt-py
+nbformat
+trafilatura
+ebooklib
+beautifulsoup4
+lxml
+
+# ── RAG pipeline ──
+langchain-text-splitters
+
+# ── Web UI (Spec 2) ──
+streamlit
+
+# ── Evaluation (Spec 2) ──
+ragas>=0.4
+datasets
+langchain
+langchain-community
+openai                # HTTP client for Ollama via llm_factory (no API key needed)
+
+# ── Utilities ──
+numpy

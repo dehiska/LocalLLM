@@ -1,0 +1,149 @@
+Welcome back. I just
+want to crystallize what the adjacency
+matrix is. The adjacency matrix is a square
+matrix where the users and the movies are in
+the rows and columns, which means you have
+a square matrix. And what this bipartite
+structure allows us to do is to travel along
+the graph in any direction. So we can go
+from movies to users and users to movies very
+easily. And with these blank spaces of user
+to user and movie to movie, it focuses
+on user to movie and movie to user when we
+do the linear algebra. And so here it's easy
+to prepare our data. This piece of code
+is very important. prepare the graph and
+what it's looking at instead of movies and
+users you'll have to update this for
+whatever you're going to use in your embedding
+but we create this full adjacency matrix
+and uh and it's a square and to that square
+you're going to perform some normalization
+before it was just a row sum normalization
+now we can add a little bit more of a
+dampening signal to that adjacency matrix
+such that things aren't learned too quickly
+and so i have our favorite people alice
+bob charlie star wars and titanic and i have
+it printed out here you start with the
+raw adjacency matrix and here it is with
+self loops so you point at each other
+and um here are the degrees and so alice
+if you look at item number two adjacency
+with self loops it sums up to two so
+one over the square root of two is 0.707
+you put it on the diagonal um for linear
+algebra to work out And we create number
+five, which is the final thing that's
+frozen. It's your updated adjacency metrics.
+It's the symmetric filter, and it says how
+much information from each connection will
+be honored. And so when we take number
+five and multiply it times the raw embedding,
+we get number six. And so these are like
+your hot one fives. So, again, think of
+symmetric normalization adjusted as a filter.
+I have some examples of how people get
+influenced, but I want to go to the actual model.
+So here, I have a first graph neural
+network for you, and it's slow. The reason why
+it's slow is because it's doing smoothing
+after every epoch. So I commented it out,
+and I made you a new one called Fast. And so
+here is the Fast one. It has all of your
+favorite players. It has the users, the movies,
+the adjacency matrix, and the embedding
+size. and you can see that we're going to
+create embeddings for the users and the
+movies right away. We'll make a bias layer for
+them too. We can take our embeddings and we
+can concatenate them. And when they're
+all together, we can do matrix
+multiplication with the raw value and the
+neighbors, and that will give us the
+smooth embedding. And then at the
+end, we have the dot product through a
+sigmoid activation function to give us
+our final answer. So this is our
+first recommender net with a graph
+structure. And I just let it run for
+a little bit, and you can see it
+learned something. We get our predictions. You can see here that
+it's tough to visualize the movie lens data
+set because it's gradings from 0 to 5.
+And so I tried doing these hex bins. I
+thought it looked so -so, so I made some
+box plots. And you can see that, you know,
+this is a model that hasn't learned everything
+just yet. And I slowed down the epics
+because it was taking a long time to run.
+But ideally, you want these box plots to
+shift down a little bit on the left-hand
+side, shift up on the right-hand side to
+hug the diagonal. and if you let it run for
+more epics, it will. You can also, of course,
+see who's similar to Toy Story if you
+wanted to recommend some other movies based
+on cosine similarity. But where I want
+to draw your attention is to this
+Experiment 3 with dense layers. And
+I'll scroll down and then I'll talk
+to you about it. So when we do our
+smoothing, you take the user and you look at
+all the movies they've seen You know that
+there's an information path from all the
+movies to the users, and you also know
+there's this simultaneous path of the information
+from the movies to users and users to
+movies, vice versa, right, based on the
+network structure. What we can do is
+that after that first smoothing happens, we
+can multiply all the embeddings by a weight
+matrix, and it will return a vector that's
+the same size of the original embedding.
+So if we have a 1 by 50 embedding and we
+do a dot product with a 50 by 50 weight
+matrix, which we're about to specify, then that
+original embedding will get transformed
+into a new embedding. And then we'll do the
+smoothing again based on those values. So
+it's like a double smoothing happening
+here. And I have an example with Alex, Bob,
+and Charlie for you. And so we start with the original embeddings,
+raw, vives. I love how Gemini helped
+name these things. and we do the
+neighborhood smoothing and we get the output from
+number two. We apply the weight matrix
+from number three and we create this
+transformed output of the embedding in number
+four. And then we do the smoothing of the
+neighborhood again. We're calling it the cache
+to vibes. And so in this way, you have
+this nonlinear filter in the middle, this
+weight matrix which uh which is right here and
+since our embeddings only have two
+dimensions it's a two by two weight matrix later
+it'll be a 50 by 50 weight matrix the same
+size as the embedding and what you're hoping
+is that this non -linearity is going
+to improve your model further i showed you
+before that we just had this humble dot
+product at the end let's pick it up a notch
+and throw in some dense layers so since
+um while i'm recording this it's valentine's
+day coming up I put in some dense layers
+for you here and these are like way too big
+for this first one I'm trying to get it
+right in the second model which is running
+right now but here you have some dense
+layers you can alter them to get a better
+fitting model and then here we go we're
+going to fit and we're going to check out the
+output and we're hoping that we kind of
+start to tilt this a little bit and I think
+I need to let this run more I think I will
+like update the epics to like 2000 and let
+it run overnight. I just don't have time
+for that right now. When you come back,
+I'll show you how to put in some metadata
+and we'll close.

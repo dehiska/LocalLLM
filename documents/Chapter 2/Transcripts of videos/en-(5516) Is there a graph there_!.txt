@@ -1,0 +1,83 @@
+Hello and welcome
+back. I'm so excited to continue our journey of
+graph neural networks. And before we really
+get into what a graph neural network is, I
+want you to appreciate the movie lens dataset,
+which we've already experimented with.
+So if we go grab this dataset and fit a very
+basic model, like we see here, it's like
+getting embedding for the movie, for the user,
+you concatenate them and you, you know,
+run them through a sigmoid function to
+get the rating, that's fine, right? You
+could build this like very basic model
+like this, and this isn't a model for
+accuracy. This is just showing you that you
+have these two things called embeddings,
+one for the user, one for the movie.
+It's like a profile, a 50-dimensional profile
+of each person. um the vector is in
+latent space so each of those 50 vectors is
+describing something different so maybe it's
+describing if the movie is funny or action
+-based or animated or a horror film or something
+like that and your personality might be
+like i don't know just unique to you so it's
+like maybe you like 90s blockbuster movies
+and sci-fi thrillers right and those 50
+dimensions you know relate to that. But anyway,
+you could take your learned embeddings,
+you can smush them down into two dimensions
+with a TSNE, which is like principal components
+analysis, but it's better for clustering.
+And if we go and we plot this, I plotted
+the centroids of all of the movie genres in
+space. So you can see where things like
+naturally group based on two dimensions. And I
+don't know, there's just a lot of genres here.
+So I'm sure if you had two genres, maybe
+it would look better. But here it is when
+you do this clustering. So you can see
+that there is some structure here. Like
+if you've taken a data science or a
+deep learning class before, you can
+visualize your learned embedding, smush them
+down, and see that there's some natural
+structure just based on the learned
+embedding. And you could do some classification
+based on that. The other thing I
+wanted to show you, though, is that if
+we focus on this user 424, I picked
+this guy week one, so I'm going to carry
+the example forward through class. If
+I have user 424, you know, this guy
+who's seen 138 movies with, you know, these
+different genres, what I could do is
+I could actually make a graph for
+this guy, and I do it with a for loop. So
+I say for movie and movies, if, you
+know, I've seen that movie, keep track of
+it and make an edge. And here you can see
+that this user 424, we chose the first five
+movies that they've seen. And then you can
+see some of the people who have seen those
+movies. And so for every person, you can create
+this network graph and see one hop away.
+you'll see all the movies that person has
+seen so for our guy who has seen 138 movies
+if we plotted at all it'd get a little busy
+but you'd see all 138 movies pop out and
+then to each of those movies one other hop
+out would be the people who have also seen
+those movies so this is called a bipartite graph
+which means that we have two pieces of
+information that are talking to each other
+the users and the movies and so you can go i
+guess if you if you pull this all out becomes
+this big like interconnected web but
+you can see that there's some natural structure
+here that we have not used yet in a
+traditional collaborative filtering um model and
+so in the next script i'm going to show you
+how we could leverage this to make a better
+prediction stay tuned.

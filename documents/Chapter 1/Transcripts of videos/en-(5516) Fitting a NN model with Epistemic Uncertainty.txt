@@ -1,0 +1,114 @@
+Behold, I like to
+call this Bayesian-ish neural networks because
+they're not fully Bayesian models, but
+they act like them. And here, going back
+to the random forest analogy, here are
+different networks that are being activated
+during the model testing phase. And you can
+see that different connections might be
+turned on. If you apply dropout during
+testing, you will make different predictions
+and you will get this distribution of outputs,
+which allows you to interpret your
+model with, you know, Gaussian or empirical
+confidence intervals. And what you'll
+notice here is that in this graphic, I
+took it from Amazon documentation, they
+have two outputs. we're going to have two
+outputs next week. This week, it's just the
+same neural network that we worked with
+last week. I'm going to skip the EDA.
+Again, I've already ran all of this. I just
+don't want to run it right now because it
+takes a while. But here is our data set.
+We could scale it. We could scale the
+target variable. And the thing that's different
+this week versus last week is that we've
+added this training equals true, which
+will force the Monte Carlo dropout both
+in training and in validation. And here's
+our network. I've hard coded a value of 0.5
+and the model will fit. And right now the
+model is just fitting one time with dropout.
+We know this. We could look at a loss curve.
+We could plot it. Hopefully this
+is all executed. Where is it? I
+might have to run this after all,
+and that's okay. Maybe I'll run it for
+you. I got a minute. But what you'll
+see is that the model will learn
+just on the training data. So I'll pause
+this and run it real quick so we
+can take a peek. Okay, the model
+is running. One thing I wanted
+to point out, this is not scary. The
+only thing that's different, you know,
+here is the training equals true in the
+dropout layer, and then the model is
+going to run with some early stopping,
+with some patience. That curve will be
+generated, and after it fits, and I'm
+going to let this fit, we come down to the
+Monte Carlo part. A lot of you have taken
+business decision modeling with me or
+some other statistics classes. I absolutely
+love Monte Carlo simulation. I like
+to think of it as making something out
+of nothing. Because if you can add some
+noise to your process, you can simulate it
+30, 50, 100, 1000 times, and come up
+with distributions and really
+interesting scenarios. And so here, I'm going
+to say t equals 30. And so it'll be 30
+stochastic passes through the network, which
+means that I will run my neural network 30
+times with different connections turned on
+and off, which will yield 30 different predictions.
+And I will do this on the test dataset.
+Notice that here I have training equals
+true while my model is running, and this will
+allow me to get um dropout applied during
+test if this was not here then you would
+get the same answer 30 times for your 30
+stochastic press uh passes and uh so here i will
+have an epistemic mean and an epistemic
+standard deviation for everything and it looks
+like yeah i've got this at a global level
+i've got some variance now i can go and make
+a scatter plot and i can make a scatter plot
+and calculate metrics for training and
+validation and look what i have compared to
+last week i was working with um you know just
+a vanilla network i think i let it run for
+100 epics and i just plotted the output
+here you have an extra dimension notice the
+color bar and what this is showing me in real
+units is the epistemic uncertainty. Oh, it'll
+let me click. Good. You can call it
+doubt or variance because this is
+an introduction to Bayesian
+neural networks. You can see that where
+is the model most confused? It's where
+I get these yellow colors. And look, I'm
+confused mostly at the extremes. There are
+some other ones that are misses. Maybe
+my eye kind of sees some light blue over
+here. I can go over to the test partition.
+You can see this as the model moves away
+from the core data that it's seen before.
+As it's starting to extrapolate, your model
+is more uncertain. And look, it's
+really uncertain up here. It has no idea
+what's going on. Conversely, I think
+Gemini called this like the, what did it
+call it? Some type of graveyard where the model
+is arrogantly confident saying that this is
+definitely the value. There's low epistemic
+uncertainty. My model knows what to do with
+this. And it's a total fail. So it's not a
+perfect diagnostic, but it does allow you to
+say where my model is uncertain, it can give
+me some information. So I'm going to pause
+this here, and then I'm going to come to
+probabilistic ways that we can understand how
+well our model fit. Come back soon.

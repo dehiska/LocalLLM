@@ -1,0 +1,109 @@
+Hello and welcome.
+This video is all about neural networks and
+model interpretability. So I want to
+welcome you to class in this
+series of lectures. And in this notebook,
+we're going to cover reading in the California
+housing data set, fitting a neural network
+with the functional API and some hard
+-coded dropout, and then we'll kick it up a
+notch with SHAP. And I want to spend some
+time here on model interpretability because
+as you fit more complex models, you need to be
+able to explain what they're doing and why
+they're better than other more transparent
+methods. So without further ado, let's get
+started. I've already run all of this code,
+and to cut down on some of like the click
+clack of my keyboard, I'll scroll down. If I
+need to run something I will, but all the
+output is executed and we're ready to go.
+So let's get started. first things first for
+reproducibility i'm setting a bunch of
+random seeds i'm setting it for random number
+generators and operations i'm setting it
+for tensorflow i'm setting it for numpy and
+i'm just making it all 42 i'm going to put
+this at the top of most of the notebooks for
+class as a refresher many of you have taken
+my opim 5509 deep learning class that's
+an intro class and we need to refresh on
+dropout. And it's important because dropout
+is going to be the secret sauce that we
+carry through in the next week or two to make
+our models a little more uncertain and
+probabilistic. So to refresh, if you have two inputs
+like temperature and wind speed and
+you're trying to predict, you know, power
+outages for that day, then, you know, these two
+inputs are transformed into four intermediate
+inputs and then these four are trans
+transformed into three intermediate inputs
+called hidden units and then these three
+hidden units are combined with an activation
+function into a final output node so you
+have your input nodes you have your output
+node over here. And in between, you have your
+hidden layers. And in the hidden layers,
+you have different numbers of hidden units.
+And how do we go from two-dimensional input
+to four-dimensional hidden layer? Well,
+you're using the dot product between a one
+-by-two vector and a two-by-four weight
+matrix. And when you take the dot product of
+those two quantities, You can take this
+vector times the matrix and get a one by
+four vector, which again is then multiplied
+by a four by three vector. So you
+get a one by three intermediate state and
+then multiplied by a three by one weight
+matrix, which you see over on the right
+hand side. And that's what gives you your
+final output node. And you guys should
+be like pretty sophisticated by now
+fitting a neural network. And so you'll probably
+do things like early stopping because,
+excuse me, because you know that you don't
+want your model to just run forever, especially
+if it's already found the signal and you
+don't want it to stop, you know, if it needs
+more room to go. So I always like to up the
+number of epics that I'm using and then
+use early stopping and inspect the loss curve
+to make sure that training and validation
+are moving together. And a really cool way
+to enforce the full use of the network
+is to use dropout. So during model training,
+during different epochs, we can turn off
+different connections in the network. And
+that's what you're seeing right here in
+the GIF right now. As we turn off
+different weights, they don't contribute
+any information. And so if they're
+turned off, then we don't update
+them, which means that different parts of
+the network are used during training. And
+this is really great. You know, I teach
+other classes on like intro to data science
+and things like that. And you know that if
+you fit a decision tree, it's a very greedy
+model and it can just fit on like a random
+or a few columns within the training data set.
+And other parts of the data set, even
+though they're there because they're not as
+predictive or they weren't as predictive at a
+certain stage in the tree, that data is
+effectively ignored. And so much like a random
+forest takes a decision tree and parses it
+into multiple trees, so Dropout effectively,
+you know, is fitting like a quasi ensemble.
+It's not an ensemble because you don't
+have a hundred different neural networks
+happening right now, but you do have this
+one network that you're turning off different
+connections to. And you can choose a
+number between zero and one, and that's the
+number of connections that are turned off.
+So that's a nice introduction to Dropout.
+I'll show you the functional API next,
+and we'll keep cooking.

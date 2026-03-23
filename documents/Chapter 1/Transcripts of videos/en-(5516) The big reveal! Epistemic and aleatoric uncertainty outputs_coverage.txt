@@ -1,0 +1,111 @@
+my wife and kids are
+big taylor swift fans are you ready for it
+here it is this is what we're ready for look at
+this gorgeous learning curve more negative
+is better in this case and they both go
+down down down and it stopped around 40 epics
+if i had to guess 40 or 60 epics look at the
+test performance where i have um my um actual
+verse predicted it's color coded here I have
+some extreme values. Maybe I could put this
+in a log scale to make it pop a little bit
+more. And then I have my standard deviations
+in the data because I do some stochastic
+passes in this code up here. I do 100 passes
+through the data set. And I have this data
+cube where I'm keeping track of the averages,
+and I'm keeping track of the means and the
+standard deviation, so I'm able to take the
+standard deviation of all the predictions
+that come out, and I'm also, I have this head
+that's calculating a standard deviation, or
+sorry, the variance in that second head already,
+so I can add them together and get the
+total, and I have them in different variables
+so I can plot them. So for each row in test,
+this is the noise in the model and this is
+the noise in the data. And what you see is
+that once we incorporate this aleatoric head,
+it completely changes the narrative. So
+before you were able to capture a lot of the
+uncertainty just with the model, but you also
+need to include the noise from the data
+itself and you can see that it's the data noise
+that dominates this process which means
+we probably need to collect some more features
+in order to improve our model and that's
+especially true over here. I'm expecting
+some screaming high uncertainty in this right
+hand part of the graph where you know that
+the target variable has been censored
+anything greater than 500 has been recoded to
+500 and so we need some more features to describe
+like what's going on there uh let's
+start to unpack um how well this model fit
+so previously in the epistemic notebook i
+showed you a global way to look at coverage now
+i'm going to show you a point wise uh coverage
+method and we could do it for the gaussian
+and we could do it um, with percentiles,
+uh, just like more of like a non-parametric
+way to calculate a confidence interval.
+And so here I have my, um, a hundred passes
+that were made on X test. So there are 3,400
+rows there. And I have the standard deviations
+of that head. And, uh, and what I could
+do is I could say whether or not actual
+is in between plus or minus 1.96 standard
+deviations away from the prediction. So if
+actual is in the plus or minus 1.96 standard
+deviations of my prediction, I call that a hit.
+Otherwise, I call that a miss. And what
+I'm hoping for is that 95% of my houses are
+within the predicted confidence interval.
+And here I see, in fact, I have achieved
+that with this 1.96. So it assumes that
+you have a bell curve. If you don't want to
+assume that you have a bell curve, you
+could use percentiles. And so I have this
+empirical coverage that comes, same logic,
+but you're using the empirical bounds from
+the mean and standard deviation here. And we
+see that our coverage is similar, like 95%.
+So either way you want to split it, we
+have good coverage. Here, I have an excellent
+graph that's not showing. So I'm going
+to have to run all. But what you'll see
+is that as a function of actual house
+price, I have good coverage, good
+coverage, good coverage, and then I get to
+my expensive houses and it drops off.
+So let me pause this and run all and I'll
+show you the graph. Okay, great. It just
+popped out. So here is our individual
+hits. Did actual lie within our predicted
+boundaries. I'm not saying whether our probability,
+our confidence intervals are good
+or not, if they're too wide or not, but
+I want to make sure that 95% of the time
+that my actual is within the predicted bounds.
+And when I look at this, it does happen
+95% of the time, but look at where the
+model stops to drop off after about, I
+don't know, 350 or 400 ,000. I'm only catching
+about 85% of the houses or 80 at the very
+end, only 80% of the houses had actual
+values lie within the predicted distribution.
+Think of those red and blue curves I
+showed you last week. And so this is where
+you would have to like bolster the signal.
+If your model is failing here and you're
+not getting it right, then maybe you need
+some more houses or maybe you need some
+more features for this. and you could do
+the same thing with empirical too um it
+does okay but still it falls apart after
+like 350 000 um if you wanted to you could
+drop out through you can loop through
+different dropout rates uh but i think
+that's enough for this video we'll
+come over to shap and decision making in the
+next videos videos.

@@ -1,0 +1,149 @@
+All right, so the main idea here is do as I do. Go to your repo and
+go over here and click Import Repository.
+You are going to clone the source repository
+as drdaveteaching .com slash myscrapers.
+You're gonna type in your name and
+password right here. And then you'll name
+your scraper. So I'm gonna name mine
+myscrapersdww05002. And since I did
+this before, I'm going to name it,
+like, dash v2, okay? And then you
+just hit begin import, and it will run. I've already got
+it queued up here. So here's myscrapers
+-dww5002-v2. Yours should
+look like this, right? And it's a
+copy of the myscrapers code from before. At the
+same time, you should have went to cloud
+.google.com. you'll name your first project you
+can name it the same thing as your repo
+if you want just so everything is really
+clean since I've done this twice I'm calling
+it v2 and what you'll have to do is set up
+your billing and you get like free trials
+to start you might have to set up a billing
+account as a backup so you need a credit card
+but just punch it in link the account and
+it'll take a minute. But if you go to Google
+Cloud, here is our homepage. So I have $1
+,300 in credits because you get $300 right
+off the bat. And then when you use Vertex AI,
+which we do for this LLM cloud function,
+they just gave me $1,000 for a year. And I've
+used $32 in like a week. So I'm hoping this
+lasts me through the whole next semester.
+And then maybe I'll just email him, ask him
+for more credits and see what happens. Uh,
+but I love free stuff. Um, anyway, it's time
+to look at this awesome guide. And I developed
+this with Rohit Akol. I love working
+with this MS Bapham alum and, um, he's just
+my number one guy. We text all the time.
+We share frustrations. We worked on this for
+like five weeks and um and i could not have
+done it without him so just a big shout
+out to rohit and uh i know he's gonna land
+somewhere great um and i love developing
+materials and researching with them anyway enough
+about uh my undying adoration for rohit
+let's start going what you need to do is
+to come up here in your google cloud shell and
+click this and it's called command line
+interface so this is the command line i'm
+going to say activate and then down here
+this is what you need to do update these
+for whatever you're doing but this is the
+name of my github repo this is the name of
+my project on google cloud platform and
+everyone's going to use this as their
+region and then the name of the bucket you
+can name it whatever you want. But since I'm
+just naming everything after my project
+and my repo, I'm naming it, um, my
+bucket the same way too. So once you update this, all of what I'm hoping
+will happen is that you just copy this one
+at a time and a bunch of things will happen
+behind the scenes in Google Cloud Platform.
+There are so many different permissions
+that need to be activated correctly. We are trying
+to make it as easy as possible for you.
+So it's really going to be like plug and
+play, just paste it in and get it going, and
+then we'll do some things over here in our
+GitHub repo to be able to push this code to
+Google Cloud Platform, and within this,
+I've already got the scheduler in the deploy
+in the YAML file, and your code should just start
+scraping Craigslist every hour, which is
+going to be amazing. So here's, assuming
+that you have updated these three
+lines of code, project ID, bucket name
+github repo control a control c and then
+come over here and right click and
+paste and hit enter and it's going to go
+everything should be successful here are some
+apis and then you'll see sometimes you
+know there's another cell that says like a
+few more that's because we were debugging
+we're like oh we need a few more apis so it's
+like we've got you know different credentials
+we've got event arc if you want to line
+things up sequentially, storage, service
+usage, we have compute, cloud resource manager,
+all these things. Now everything is like
+soft coded so anybody can do this. Here are
+the service accounts which just kind of look
+like email addresses. So we have a runtime,
+a deployer, and a scheduler and we
+will set those up here. And really if you want
+to skip ahead this is going to be
+three minutes of me copying pasting stuff
+so you're welcome to do it but i'll do
+it live just in case you want to follow
+my example on another screen which i hope
+you're doing anyway looks like some apis
+are on their way sometimes it takes a
+minute i'll pause let this one go before
+we do these three. Okay, those ran, so now
+I'm going to run the service
+accounts, which will look like email
+addresses later. We create our workload
+identity pools, so we need to have GCP
+and GitHub talk to each other. That's what this
+does, and they mint tokens so that they
+have permissions to do things, and we'll
+grant GitHub actions. axis here really I
+am hoping that you just go one at a time
+and like maybe you can make a check
+mark as you go so you don't get lost but
+we're gonna make a bunch of project level
+roles we have a lot a lot of things are
+running I'll give it half a second our
+goal was just to make this as easy as possible
+for you guys so that you can start doing
+stuff and then later you can ask what the
+heck it's doing go all right we already
+like um we defined our bucket above this
+will make the bucket i'm just gonna
+skip that error for now if you
+ever get like stuck here and it's
+kind of like um hung up, just do control
+C and it escapes. So I'm going to try to make the bucket again. Also, look, this
+is an if statement. This is how you
+close it with FI. Then we could
+look at all of our service
+count lists if we want, just to
+check our work. You got a lot of
+things. You got a deployer, a
+scheduler, compute. This is just printing stuff out for
+us to check. It's active. The
+GitHub actions pool is active. I think that's
+the most important part. You can check the IAM relationships
+for permissions. These all look good.
+We have cf deployer. And now this is the
+most important part. You have done all this
+cool stuff in GCP, and now you need
+to do some stuff in GitHub. And I'm right
+at eight minutes. You have mostly
+set up GCP, but now you need to make
+GitHub talk to GCP, and I'll do that
+in the next video.

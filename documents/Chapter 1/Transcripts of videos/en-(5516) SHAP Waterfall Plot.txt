@@ -1,0 +1,110 @@
+Let's have some fun
+with this. When I was thinking about how to
+introduce the waterfall plot, I wanted to pick
+a really funky row. And I'm gonna define
+funk as the sum of the absolute value of the
+shap value. So this model is going to have
+like giant shap values and they're all gonna
+fight each other. And the model might
+come out at the right answer, but it's
+definitely having like a identity crisis with
+this row. So let's get started. We'll pick the
+row that has the largest SHAP values. I'll take
+the absolute value so nothing cancels out.
+We get this row 82. And I just cleaned
+up my script here because I got a little
+bit of a different result. So I got rid
+of some of the numbers. But you look at
+this waterfall plot and you're going to
+see f of x, which is the predicted value
+in normalized units. And so this house is
+going to be like 0.6 units away from the
+mean, which means it's kind of a nice house.
+when we look at the unscaled when we
+look at the data here these are the normalized
+features you can see that it's up north
+and it's inland a little bit and it doesn't
+it's a newer house the house age is kind
+of low it has a lot of rooms it has a lot
+of bedrooms population is very high and
+the income is like moderate and the model
+does okay, right? So this house is selling
+for $228,000 and maybe it's going, and our
+model predicts $269 ,000. And so it
+overestimated by $40,000. And we can actually
+unpack why did the model overestimate and what
+are the factors driving this individual row
+extremely powerful so come on down to this
+waterfall plot that i've got for you and
+you'll see that in normalized units we're
+predicting the house is 0.6 standard deviations
+away from the mean and right off the bat
+the model's saying it's average rooms that
+i'm using to make my prediction because
+average rooms are so high i'm going to call this
+house wicked expensive two standard deviations
+away from the mean and then the model's
+saying well i'm gonna fight back and say it's
+got a lot of bedrooms so maybe it's got a
+lot of rooms but you know with this number
+of bedrooms i've seen this before ah it's
+not that many and then you know longitude it
+says oh you're far up north it's not adding
+that much but for the latitude it's saying
+yeah there's some signal here and you have
+all this like fighting among the predictors
+and so um it's not pure uncertainty from your
+model yet it's just how is the model that's
+calibrated affecting this individual row
+and you could say there's a big tug of war
+going on with this row the model does well
+but it gets lucky and uh if you're just
+looking at the prediction it's okay but doesn't
+it make you a little bit nervous knowing that
+the model's confused on this row it did a
+good job somehow it converged you know and
+found a good answer but it's really got all
+it's got all of this fight here um and it's
+not a clean story to tell uh if you didn't
+look at the waterfall plot and you just
+looked at a scatterplot you'd be like we're good
+my model's doing fine but here you could
+say like hmm you know average rooms is the
+biggest factor being used here um and uh and and
+and that and that's why the model made its
+predictions uh maybe if you're doing this
+from like an insurance perspective and you're
+looking at individual properties for like,
+why is it pricing it house insurance prices
+the way that it is? Maybe you would find
+some awkward things in your model that
+you'd want to adjust, or maybe you'd want
+to understand like, is my model confident
+in predicting insurance premiums
+for this house or not? So I think that
+it's really fun to look at a
+waterfall plot. I use this a lot in
+consulting when I'm doing sensor analytics,
+and I'm trying to see like, why is something
+going wrong over here as a function of all
+the information I have over here? And it will
+say, for this observation in the time series,
+these are the variables driving the process.
+And it's more correlation-based, and
+it's not causal by any standards. It's correlation
+-based. But you can see how is the model,
+what is the brain of your model actually
+telling you? And as we start to unpack this,
+we can be really clever with our neural networks
+and we can effectively have them tell us,
+are you confused? And if you are confused,
+is it because my model's bad or is it
+because my data is noisy? And that is the whole
+point of this module. So it starts with a
+humble neural network coming down to SHAP,
+trying to understand what are the factors
+influencing my model. And we're going to crack
+this thing wide open with these Bayesian-ish,
+uncertain, probabilistic neural networks. So,
+thanks for watching. Go play with us, and
+I'll catch you soon.

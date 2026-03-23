@@ -1,0 +1,156 @@
+Welcome back. So
+as a data scientist or an analyst or just
+a curious person, you should be looking at the code that
+I've given you over here in
+Cloud Functions and thinking about
+how can I make this better? Or if I did
+this, would it break it? Or how could you maybe
+generalize something so that a wider
+audience could use the code? And I've
+got some ideas for you here, And I want to
+talk about how you might go around actually
+implementing them. So the first thing
+to do would be to add more information. So if
+we look at this listing of cars, you know,
+you could see a lot of interesting things
+here. This seems to be like metadata, like the
+unlimited trim package, maybe the sport package
+of four by four. I don't know too much
+about cars if you can't tell. but you see
+other things here like the condition it's new
+the cylinders there are six cylinders
+there's four-wheel drive all of this information
+is not being captured in the json file
+right now runs on gas title status i suppose
+if you're on craigslist people can be a
+little bit shady and maybe the other thing
+you could look at is like is it a car dealership
+or is it just like some guy in his basement
+trying to sell you his car does it have
+a car fax yes or no all these things are
+at your disposal even the vin vins are all
+like a defined length i believe so you know you
+could probably return the first string that
+matches that size um if you're looking
+at how to do this let's go back to our code
+and see where we can update it So it would
+be in this parse listing, D is the
+dictionary, and you'll see that D is where we are
+storing everything. So we're storing
+the price, the year, the
+make, the model, and the mileage,
+all within D. So if you added another
+thing in here, you might be able to return
+condition. So do a keyword search for the
+word condition, and then return anything next
+to the optional colon or the space and
+return up to two words. It might get a little
+clunky, though, right? So if you
+looked at condition, I wonder if it's one
+word or two words. Yeah, condition
+says like new. So I'm not sure how
+many words you want to return. If we
+checked another one, it might get a little
+crunchy, but you definitely could
+return the number of cylinders. You could
+return the color. I'm not sure how you
+would find color right away, maybe with a
+lookup table of colors. And that's how I would
+update it. Okay, so that's the first thing
+I wanted to show you. The next thing I
+wanted to show you was to write a new
+materialize ETL function. So if you are going to
+update the extractor, think about the entire
+pipeline of what's happening right now.
+Every hour, it's going to scrape
+Craigslist. And then at 10 minutes past the hour,
+it is going to do this beautiful soup and
+regular expression ETL. It's actually not
+beautiful soup. It's just the ETL for
+regular expressions. Then I think two
+minutes later, it might be doing
+the large language model, which I'll talk
+about in an upcoming lecture. And then it's
+going to materialize things. I wonder
+if I could show you all of this just in
+Cloud Run Services. So if you go here to
+Cloud Run Services, it should have
+the cron job times listed. So it is
+going to scrape just at zero at the
+top of the hour. I wonder if I
+could see it, like, more clearly of
+when it goes. Looks like it
+deploys just at 10 a.m. every day
+versus the ETL. Extractor per listing
+should go at 10 past the hour. And you
+can check the YAMLs as well, but you'll
+see it here too. actually looks like
+maybe at 15 past the hour, but I'm
+looking in the wrong spot. I could just
+see it in the YAML because I schedule
+everything through GitHub Actions. So I can
+go to my scrapers and I could
+just check the YAML for the time steps. That might be an
+easy way to see it. So here's the cron
+expression. It scrapes at the top of the hour
+and then this extractor is going to work at
+10 past the hour and then the large language
+model extractor runs at 12 minutes past
+the hour and then the materialize that turns
+it into one big csv file runs at 15 minutes
+past the hour and then the machine learning
+model runs at 20 minutes past the hour
+That is how this script works. And so if you
+go in and start adding a bunch of fields to
+the rejects extractor, it's going to break.
+and the reason why it's going to break is
+because if you go into materialize master it
+is going to return all of the files and it
+is going to join them together and if there
+are fields that don't exist then i am pretty
+sure it's going to blow up i leave this
+to you as an exercise but if you go after this
+and you make and you start adding a bunch
+of fields to this um etl with rejects and
+you try to get the paint color and the
+condition all these other things what i would
+suggest you to do is maybe to make a copy
+of this function here in github so under
+cloud function maybe you call this extractor
+per listing v2 and you just clone the
+files and then you um update it and add things
+like paint color or whatever make a new
+yaml for extractor per listing v2 and
+deploy it from GitHub action. So just take
+the existing extractor, make a copy of it, and
+maybe you could have it go at 11 minutes
+past the hour if you wanted to, or eight
+minutes past the hour. And just make sure that
+you name the variable v2. So wherever you
+see extractor per listing, make sure you
+have like a dash v2 because that's where
+it is. And then it will deploy an extractor and
+store it in a new place if you add like suffixes
+to everything and then you could read
+that new data and materialize it so if you
+update your extractor then you can go to your
+materializer and you could just call it
+like v2 or updated that way your code is going
+to be running in the background and not
+going to be disrupted while you're noodling
+on some other things another idea i have is
+that you could just make a copy of the repo and
+call it like dev so it's my scrapers your
+net id dash dev and then you could go
+through the 20 minutes of videos i have in module
+3.1 redeploy it and then just you know so
+you don't have to make other files or paths
+or things like that maybe you just like make
+a clean repo in a new bucket on gcp and a
+new project potentially and that way you have
+like your old version which you know
+definitely works and then you have this new version
+which you're updating as you go along I
+have some other ideas for how you can improve
+this script but I'll start a new video now
+thanks for watching

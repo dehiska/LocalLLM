@@ -1,0 +1,115 @@
+Okay, similar to what
+we did last week, why don't we pick the
+most interesting row, or the funky row, I
+like to call it. So let's pick the one with
+the sum of the standard deviations here.
+We're going to choose the row with the largest
+standard deviation from the epistemic
+uncertainty. And so we could look at this
+row 54, and we see that row 54, if we're
+looking at the mean, median income is
+driving this house price, and it's
+adding $203,000. The ultimate prediction
+for this house is $447,000 versus a
+background of $192,000. And it says relative
+to this background, the difference here is
+largely driven by the income, the population,
+and the longitude. Everything
+else is kind of secondary here. And
+if we want to see where the model
+is uncertain, it could say that
+it's uncertain about these things too. So
+these are the things that are driving
+it. And here it's a little bit uncertain of
+how it's being treated. And what does this
+result in? Well, this would result in
+a wide value of the distribution for this
+individual house. We can combine the
+information from SHAP along with the epistemic
+uncertainty. So we could look at the
+SHAP for the mean, and we look at the epistemic
+uncertainty to see if there's any
+uncertainty in how it's making its prediction.
+And we can see that when SHAP is high and
+epistemic uncertainty is low, your model is
+confident versus if you have high SHAP
+values for the mean and high SHAP values for
+the uncertainty, that's our danger zone or
+the noise floor. Where we have high SHAP
+values and low epistemic uncertainty, it's
+boring but reliable. And then where we
+have high SHAP values and high epistemic
+uncertainty, we have a strong claim
+with low confidence. So let's split this
+up into four different regions. What I'll
+do is I'll take the median of SHAP
+and the medians of uncertainty, and I
+can actually plot this in two-dimensional
+space. So for our 100 houses in
+X test, you can see that I have high
+SHAP, low uncertainty. So yeah, like
+SHAP values are high, but the
+epistemic uncertainty SHAP values are very low. So these are my
+confidence signal. And so here where I have low
+SHAP and low uncertainty, these also are reliable
+but not a lot of interesting things.
+Over here where I have high SHAP and high
+uncertainty, this is where the model says I'm
+extrapolating. And so this is probably one
+of the danger quantiles or quadrants that
+I'd see over here. We could look at a point
+from each group. So I wrote some cool code
+here with a large language model to sample
+one point from each of the groups because I
+thought it'd be cool. And so here we have
+row 27, a confident house. So that means
+we should have big shat values for the mean
+and small shat values for the uncertainty.
+And you can see that based on the latitude
+and the population and the bedrooms,
+that's how it's making its prediction for
+this house, row 27. And you can see
+that the drivers are relatively small,
+you know, compared to values like $38
+,000 and $20,000. We have values
+like, you know, negative $1,600,
+very small scale. Versus for our confused
+house, we have this tug of war. You know,
+we're lowering the price because of the
+population, then we're upping it because of the
+occupancy, then lowering it. And you see how
+the bars kind of cancel out? This is
+definitely a confused house. And you see these
+massive values here for SHAP. You know, instead
+of values of like 1,000, you're seeing
+values of 50,000. Think of the previous house
+that I just showed you for like row 27.
+um here i think one of the most important
+things you can do is look at the distribution
+from the epistemic uncertainty the the
+distribution is simply going to be the collection
+of the 30 passes that came out of that um that
+for loop with dropout activated during uh
+model inference and what we see here is how
+i created that original plot at the top and
+we could put the um the mean and the mean
+of the distribution which is your best
+guess but then you have the range of predictions
+that come from those 30 stochastic
+passes and then we also have the actual value
+so both of these models had um decent
+predictions however one is definitely more
+uncertain and what's nice is that you could
+start here with the distribution of outputs
+for an individual row and then you can go
+to SHAP, go to that SHAP waterfall plot
+for the mean and the uncertainty and say,
+what's driving this prediction and why is
+my model confused? And that might give you
+some insights of how to make your model a
+little bit better. So I hope you've enjoyed
+this lecture. I hope you're thrilled to
+start your journey into probabilistic machine
+learning and generate these distributions
+and also apply SHAP to both the mean and
+the epistemic doubt. Thanks for watching.

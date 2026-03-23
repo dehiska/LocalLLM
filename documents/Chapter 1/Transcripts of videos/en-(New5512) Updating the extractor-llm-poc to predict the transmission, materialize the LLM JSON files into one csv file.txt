@@ -1,0 +1,155 @@
+So I think it's exciting
+to play with this thing and really enhance
+the functionality of the extractor. I
+wanted to show you something. I was just
+messing with this and I was trying to just add
+the transmission and I got an error and
+Gemini says the reason why I got an error is
+because I didn't tell it, I told Gemini to
+return to JSON with exactly this and I didn't
+mention transmission. So even though I put
+it in required, I still had an error.
+And so I want to show you the hacker's way
+of updating your code on GitHub actions. So
+if I come over here, and this has
+been driving me crazy for like
+20 minutes. Hopefully I can
+fix it for you to resolve any
+headaches. But here, turns out that
+when I'm prepped engineering,
+I have to say model. And I said
+transmission. and here I just added
+a line I copied model and then I changed it
+to transmission and I said it's required
+to have transmission and for rules I'm saying that the transmission
+can be automatic or manual and if don't add
+any extra keys and I'm going to
+commit the changes and if I go to actions
+I'm gonna see this thing spinning around
+I've been trying to you know fix my edits a
+few times for a half hour now but I think I
+finally got it and so while this deploys I
+can go over to Google Cloud and I can check
+out the function and it should just be
+like spinning around because it's about to be
+updated so if I refresh this I bet we'll see
+that this extractor should be updated and
+so if I go to github actions it looks like
+it's starting to deploy and then it'll send
+it over to gcp and this should start spinning
+around in a second too maybe I need to
+hit refresh here it'll take a minute but
+I'll pause it and then I'll show you the green
+check hopefully okay let's check it out
+it looks like it's trying to deploy I'm
+just gonna refresh it to see what it's doing
+I'm gonna go over to GCP and this thing
+should be spinning around it is because
+it's getting actively redeployed and so we'll
+give it another hey it says it did it if
+that's true I should be able to go into
+source and see where I updated my large
+language mall call large language model call,
+and I said that you should return
+transmission, and here it popped over to GCP,
+which makes me so happy. And so if I run this
+again, I just put this in your instructions
+for module 3.3. I'm going to check
+on that in a minute. But if I go to my code, and um let's see i oh
+i was going to show you here i put this
+to run on a specific folder just put your
+run id here you have to make sure that
+your function is updated to be yours
+not mine but if you do this it should run and
+if it does we should be able to see the
+transmission in the bucket so let's go
+over to the bucket and we'll go to the
+most recent folder for me it's this
+December 8th folder, and I can sort from
+oldest to newest. And it's like
+1153. It looks like one ran. I should
+see a transmission field in here if
+I did it right. Not seeing it, so I'm
+not sure why I'm not seeing transmission.
+Maybe because it's not listed. But tell you
+what, later on if I can find one, I will
+get back to you. Let me see if I can do this
+quickly and see if I can just find one.
+Maybe it's just not providing the transmission
+because it's not explicitly listed.
+Maybe if I change the temperature to 0.1, it
+would list. I'm not sure. But I will leave that
+for now. The next thing I would do is to
+write a script for materialize. I could copy
+that materialize script and just change the
+folder paths to underscore LLM and I should get
+a listings master materialize for that
+one. So if I go over to my repo, I think that
+I can come over here to Cloud Function and I
+can make a materialize master LLM. So I can
+add a folder here and just say
+materialize master LLM and I'll have main.py and I'm just going
+to say, you know, test for a minute
+so I can go back and grab the
+materialize master main and all I'm going
+to do is add an LLM to whatever folder
+paths there are. And that should allow
+me to materialize all of the large
+language model data. So I can go
+right in here. And I'll have to
+make a YAML for this as well,
+but that's okay. I'm looking for
+folder paths. It's going to
+take all the JSON -L and put them
+all together. And so I'm just
+going to look for this path.
+so I'll do it looks like it's
+called base here it is json l run id slash json l so
+instead of that I'm going to put lom I'm pretty
+sure that's the only place where that
+happens so it's going to grab all those json
+l lom files and then it should make a new
+one called listings master So I'm going
+to look for that name called LLM. A little bit of
+a hacker's way, but it's exactly
+what I want to do as an exercise
+for students. So I'll commit
+the changes. I'm going to need
+a requirements file. It should
+be the same one as the
+materialized one. I need a YAML. And
+so I'll go over to GitHub workflows
+and wherever this materialized
+script was. I'm just going to make
+a copy of that. And I'm going to
+call it LLM. Maybe I'll have it go
+like at 25 minutes past the hour or
+something like that. And I just want
+to check the file path that it
+will read from. It looks like
+it is going to, well, I'll find
+it in just a minute. I'll make
+the new YAML, materialize master,
+I'm going to say LLM. And so I'm looking
+for this Cloud Function, and it's not
+Materialize Master, it's going to be
+LLM. So I have to double check my
+folder structure here. And I'm looking for
+the Materialize Master LLM. and so it's
+cloud function materialize master llm
+main.py so when i'm writing the new one
+for the llm it's materialize master dash
+llm that's the path and it also has
+the name of my yaml is deploy materialize
+master dash llm The function directory is in materialize
+master LLM. Cloud function,
+materialize master LLM. Everything else, the permissions should
+be the same. And so I should
+be able to deploy the materialize
+master LLM, which is pretty cool, right?
+so we're going to take that old
+junkie um rejects code we'll come
+over here to actions hopefully it's
+deploying and in the next video i'll show
+you if it worked or not So come back
+in the next video.

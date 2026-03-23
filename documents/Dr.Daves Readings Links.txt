@@ -1,0 +1,33 @@
+Readings Links
+
+https://randomrealizations.com/posts/shap-from-scratch/
+
+https://www.aidancooper.co.uk/a-non-technical-guide-to-interpreting-shap-analyses/
+
+https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-quantifying-uncertainty/mc-dropout.html
+
+https://proceedings.neurips.cc/paper_files/paper/2024/file/c693c3ff83259aebcd55a41ab19a5d84-Paper-Conference.pdf
+
+
+
+Chapter 2):
+https://www.google.com/url?q=https%3A%2F%2Fdl.acm.org%2Fdoi%2Fpdf%2F10.1145%2F371920.372071
+
+https://www.google.com/url?q=https%3A%2F%2Fdl.acm.org%2Fdoi%2Fpdf%2F10.1145%2F3038912.3052569
+
+https://arxiv.org/abs/2002.02126
+
+https://github.com/kuandeng/LightGCN
+
+https://arxiv.org/abs/2002.02126
+
+https://github.com/kuandeng/LightGCN
+
+
+Chapter 3):
+https://towardsdatascience.com/how-to-estimate-the-number-of-parameters-in-transformer-models-ca0f57d8dff0/
+
+https://huggingface.co/docs/transformers/en/model_doc/time_series_transformer
+
+https://huggingface.co/blog/time-series-transformers
+

@@ -1,0 +1,106 @@
+Hi there. In this
+series of videos, I'm going to talk to
+you about the full package for Bayesian
+-ish neural networks, epistemic and
+aleatoric uncertainty. Now, you know how to
+fit a basic model with the functional API, and
+you know that if you set training equals
+true during the predict statement, you're able
+to generate stochastic passes that result
+in a distribution of outputs from your model.
+Those are driven by activating dropout
+during the inference phase. However, it's
+only part of the story, which is why I told you
+that it's not essential that you get 95%
+coverage with epistemic uncertainty alone,
+because that's only one type of noise or variance
+from the process. You also have the data
+noise, which is called aleatoric uncertainty,
+and we can actually model these together
+with a clever loss function that ensures
+that if a model is unsure of its prediction,
+it has to give a wide interval. And I'll show
+you how that works with this multi-headed
+architecture right now. So let's scroll
+on down and come back to this image. this is actually what
+we're going to do right now we have our
+inputs they will have dropout like you know
+but you're going to have two heads one of
+your heads is going to be for the mean
+prediction that happens for each observation
+you're trying to predict the house
+price but here you have this other variance
+term that's going to live in the other head
+i call it head number two and you're
+actually going to model this directly. How
+can you ensure that both are fitting at
+the same time? You have to couple their fitting
+in a custom loss function called
+negative log likelihood. We'll come to that in
+just a few moments. I'm going to skip
+through the EDA again. I don't know why I
+couldn't fetch the data set, but we'll
+come on down to the loss function.
+So loss is broken out into these two
+terms. You have the accuracy term and the
+complexity penalty. So over on the right
+-hand side, loss, assuming that the
+variance was fixed, you are just trying
+to minimize the actual versus
+predicted. This is like your squared error
+term divided by the noise and the data
+point, right? So you're trying to pick these
+things at the same time. You have this variance
+from the noise and your mean being predicted
+at the same time. So you're trying to get
+that first head correct, and you're trying to
+minimize the loss. The only way, if you're
+unable to predict a row, you can't have
+a small uncertainty relative to the size of
+the error. So if this goes to, you know, some
+big number, and your uncertainty is small,
+a big number divided by a small number would
+go to infinity. And so even if you were lying
+and said, you know, I'm just going to have
+a small uncertainty, even though I got the
+answer wrong, then this would inflate to
+infinity and your model would never fit. So it
+has to say that if I'm going to be wrong, then
+I need a really big uncertainty to buffer
+out that prediction. And so that's how you
+get this information handshake
+effectively in this custom loss function
+for your two-headed architecture. Now
+let's scroll down. A neural network with
+two heads. I'm going to store my feature
+columns up here in this feature calls,
+um, column, or sorry, variable so that I
+can use it later when I'm doing my SHAP
+plots. And, uh, I've gone here and I've
+split the data. I'm using a standard scaler
+and I'm using a min -max scaler on Y.
+I was having some convergence problems
+when I was doing the, uh, standard scaler on Y.
+And I'm not exactly sure, but I decided
+to just, you know, scale it between 0
+and 1 on Y train. And that seemed to do
+a whole lot better. And so I went and
+I fit my network. You see I have
+training equals true. I've got a little
+batch normalization, which just helps smooth
+things out as the network is going with
+different batches. It keeps track of
+the mean and standard deviation in that
+individual batch. I have a small
+learning rate and I have an early
+stopping callback directly in this
+model fit statement. And I can go and it
+will run the model and it's trying to
+predict the model with these two heads. So
+loss is accounting for making the model converge
+and both of those heads at the same
+time because they're coupled here in this
+custom loss function. I will show you
+the outputs of this neural
+network in the next video. Thanks
+for watching.

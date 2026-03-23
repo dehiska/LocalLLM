@@ -1,0 +1,106 @@
+Okay, putting it
+all together, we have our 2D decision
+-making table, but now we've updated
+it to have both epistemic and
+aleatoric uncertainty. Things to note, high
+SHAP is not equal to high uncertainty. It
+just means that that feature drove the
+prediction, but then you could dig deeper and
+say, did it confuse your model or is the data
+point itself messy? And that's where we
+see the epistemic and aleatoric uncertainty,
+but we can combine them to make quadrants and
+then label our rows as confident or
+unsure. And what's nice about this is that you
+could do this on unseen data as well. So if
+you're modeling this with two heads and
+you have the mean head and the variance head,
+then your aleatoric uncertainty is a modeled
+quantity on unseen data. So if you read
+in California test, you could generate the
+aleatoric uncertainty. And by doing the forward
+passes, you could generate the epistemic
+uncertainty as well in order to get your
+confidence interval. And if it's a really
+wide interval, if something looks weird,
+then you could flag that for human review if
+it has a giant value. If you know the
+answer, You can go back and compare whether
+your model was really arrogant and wrong,
+but I like to think of this in like real
+world production. So if you have this
+running and, um, and you get a
+giant value for the uncertainty, uh, maybe
+you dig into the waterfall plot to say, why
+is it uncertain? And then maybe you
+could make some decision -making on that. Like
+for sensor and like in a sensor analytics
+context, if you had a new observation come up and
+it was very uncertain, whether it's for
+energy forecasting or anything else related
+to like IoT or sensor analytics, you'd be
+like, what is driving the uncertainty in this
+prediction right now? And what should I do
+to protect myself from this uncertainty?
+What decision should I make from that model?
+That's how I like to use this stuff. and so
+I can go ahead and I can identify the midpoint
+with the median for all these different
+types of uncertainty and SHAP and I can make
+some quadrants and you can see here how
+everything kind of lays out and so I have my
+high SHAP low uncertainty so the model's
+confident because it has low uncertainty and it
+has some big drivers over here versus I
+have some high SHAP and high uncertainty so it's
+like it's extrapolating um strong claim low
+confidence and then i have my low shap low
+uncertainty these are kind of your run-of
+-the-mill things versus low shap high uncertainty
+maybe i don't have a lot of data here we
+can sample one from each group and compare
+them for fun let me just scroll up so we
+can see them and so here's a confident row
+where we have big old shap values for lat
+and long and uh look expectation was zero how
+fun is that and uh and then we have everything
+relative to that point um lat longitude
+population and then the uncertainty you know
+look at the scale on these these are in terms
+of you know hundreds of thousands and your
+uncertainty is in like the 1000 to 5000
+range it's not that bad and the things driving
+the predictions look this kind of ties
+to the the swarm plot that we saw before
+bedrooms and such popping up in the top
+fixers versus a highly chaotic row you have
+all these competing things it's like
+when you're fitting a model and you have
+all these correlated features and you have
+like these coefficients that are like plus
+five and minus 4.9 because they're fighting
+each other here your model is fighting
+each other too with these giant values of
+SHAP and also these giant values. Let's
+go to the uncertainty. 67,000, 50,000, 44,000, right? Versus like 1,000. Clearly it's the
+aleatoric portion that's driving this thing.
+On your own, I'll let you create the distributions.
+I think it'd be fun to make the
+distribution for these two rows. So you have this
+highly chaotic row versus this very
+confident row. i think that would be a good
+exercise for you and i hope you love neural
+networks with two heads as much as i do because
+once you fit them and you have this mean
+prediction and this aleatoric head and then
+you do the epistemic uncertainty with the
+stochastic passes you could tell the full
+story of uh of each data point um you could
+tell the full story of the uncertainty and
+you can use to uncover the drivers of each
+of those predictors and now you're moving
+towards probabilistic and interpretable
+machine learning and deep learning. So I hope
+you've enjoyed these lectures and I hope you
+do something awesome with this content.
+Thanks for watching.

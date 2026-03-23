@@ -1,0 +1,170 @@
+Oh, it's time to go
+to your GitHub repo. So go on over here to your cloned repository, and you are going
+to go to settings. And then once
+you're in settings, go to secrets
+and variables, click actions. Then see how this says variables, click that. Nothing here is
+really a secret. These are just variables
+that the codes will use to run. And
+so we need to tell it these things.
+We need to say, who is the workload
+identity provider? And actually, if
+you copy-paste this, this is already
+named from before, so I'm going to
+comment that out. But if you needed to update it, you couldn't. We have all this
+stuff from before, and it should print this
+stuff out for us. So remember, I want it
+as easy as possible. You should be able
+to just copy this. All of this is
+from before, and it should
+print it out. I'm going to see
+what happens. All right. So remember, I told
+you, you need a variable called Workload
+Identity Provider. So go here and type Workload
+Identity Provider, then come over here
+and very carefully grab this Projects,
+and you see how I made that little copy
+thing? It copies it for you. You don't
+have to do Control-C. This looks right.
+I'm going to add that variable.
+And the next one I have to add
+is Deployer SA. So I'll go in here
+and add a new repo variable. I'm going
+to say Deployer SA. I'm going to
+come over here and grab it. We're really
+trying our best to make this as
+easy as possible. So just by highlighting
+it, GCP saves it to the clipboard and
+you can paste it in. Next, I need
+the runtime SA, so I'll add
+runtime SA here, and yours will look
+like mine, but this will be the name of your
+project in your GCP. The next thing I need
+is my project ID, so I'll make a new
+variable called project, and And my project
+ID is right here. This one, runtime essay. I'll do it by name. Project Deployer. Need a region. Our region is US Central. And I think that's because it's
+the cheapest. Add in. And the bucket name. I named everything
+the same. But I have my
+bucket name here. My bucket name is
+the same thing. My scrapers. Okay. So all of this is
+here. There are just two more little
+permissions at the end before we
+test our setup. Add these permissions
+too for vertex. Go to 11, pop these
+in before you test. And by doing this,
+you might just get $1 ,000 in credits right
+now, which is pretty cool but now you're
+about ready to deploy so before you run
+this code it's it's not going to say anything
+because we haven't pushed anything to
+gcp i'm going to show you there shouldn't
+be any jobs here that's because we
+need to go to github actions and this is
+where i get butterflies a little bit because
+it's so exciting go to actions and we
+are going to start deploying let's start
+with the scraper. So you see how this all kind
+of uploaded here? These are the names
+that come from the workflows here. These
+are our YAML files. So deploy is the scraper.
+Here's the extractor with beautiful soup.
+Here's the extractor with vertex AI, our
+large language model. Here's it putting all
+the JSON files together from the extractor.
+And here's the scikit-learn model it
+all is here for you it all got sucked in
+from those yaml files and so one at a time
+let's launch them i'm going to start with
+the scraper i'm going to go over here i'm
+going to say run workflow and i'm going
+to do it for the other ones too and try not
+to have a heart attack because i'm so
+excited so here's the extractor i'm going
+to click run workflow here's the large
+language model extractor. Here's the materialize
+master, which just takes all the JSON files
+and saves it as a big CSV file so it's easy
+to work with scikit -learn. And then here's
+my machine learning model that updates
+every day or every hour. And if I go
+back to actions, when I have
+butterflies, because I have the yellow
+spinning dot, and after five
+weeks of working on this you know if three
+out of five have a green check mark and
+two have the red x we'll fix it together and
+i'm going to give this like two minutes and
+let this run and in a perfect world it
+should be green green green green green and
+if it does maybe i'll donate a bunch of money
+to charity because i'll be i'm so grateful
+that i don't have bugs and uh yeah we'll
+we'll go from there so let me pause the video
+and when it's green or red we'll take it
+from there if it's red there's a bug we'll
+fix it if it's green then these instructions
+really are that good um let's hit refresh
+it's still going all right i'll hit
+pause until it's ready all right i'm gonna
+hit refresh let's see what happens oh the
+scraper didn't work but the extractor's
+up materializes up if there's a
+bug we'll just have to fix our scraper and that's okay. I've got three. Three out of
+four are good. One is going.
+Let's see if the machine learning
+model will be happy. Okay, so look at this. Four of the
+five deployed. There's a little bug, but this is so
+complicated, of course, there's a little bug.
+I just want to show you that here in
+Cloud Run Services, if I open this
+in a new tab, you will see
+these functions and look the
+scraper is there but it says maybe
+there's a bug this is okay it looks
+like all of them went i want to see what's
+going on with this scraper here and it
+said permission denied i'm going to say show
+more and sometimes it'll tell you it'll
+say okay you need to run this code run
+this once as project owner so i'm going
+to put this in my instructions for you so
+I'll put this in so it doesn't happen to you
+maybe I'll just say and a few more present
+permissions that's okay if you're running
+this and you're looking at my guide my
+hope is that it just runs for you. It's
+possible sometimes when I do stuff like
+this on multiple lines, that's where there's
+like a small typo. But here I'm going
+to reconnect. I'm going to run that
+one line of code and then we'll redeploy
+it, which is good for you so that you
+know how to do it. So this runs once
+we're going to go back to our
+GitHub actions. And you see how it's read? Just go to scraper and say run
+workflow again. And I bet we're going
+to get the green check mark of happiness.
+So I'll pause this for a second. And if
+they're all green, then I'll show you
+how to test them on GCP in a minute.
+So let me pause it. And then I'll show you the green check mark. Green check mark. So my guide and Rowit's
+guide was pretty good. It looks like
+we are deployed, which means that you can
+go back to your gcp under services and
+you should cloud run you just click cloud
+run these are your services that deployed
+this is your code here and so this is
+a way that's like you can like have all your
+code here and have like everyone in the
+world like work with you and when you're
+ready push it to gcp and run it and um so
+let's go test our scraper it's 808 and I just
+want to show you that all these things
+run on a cron job so here's the scraper if
+you look at main.py this is how it's
+scraping it it will grab all the text and it's
+deployed with the yaml file under github
+workflows deploy and it runs at the top
+of every hour and so what we can do right
+now is we're done with github actions we
+can go and run all these I'll do that in
+the next video though

@@ -1,0 +1,159 @@
+I crack myself up. You
+know, I have a gaggle of kids, and they
+listen to kids' music all day. And one of
+them that they listen to is Sesame Street, and
+it's called Who Are the People in Your
+Neighborhood? So I put a link here because as
+you see here, user 424 has a pretty cool
+neighborhood, right? He's seen all these movies,
+and these are all of his friends who have
+seen the same movie. And so what if we
+were able to make the embedding for user 424
+based on the movies that they've seen and
+based how other people rated those movies and
+influenced them? Is there a way that we could
+pull all that structure into our model? And
+the answer is yes. And so I have a series
+of experiments here on the left-hand side that
+I'll walk you through. And I'll also walk
+you through the math of some real basic
+graph neural networks. To start, we'll focus
+on just smoothing information from our
+neighbors, and so it's not truly a graph neural
+network in the sense that there are no dense
+layers, but later on, we will put a dense
+layer in there, and we'll also concatenate the
+genre metadata vector to enhance our model.
+So let's get going. okay so here this is
+just the code to get a basic model running
+and it runs same thing that i showed you
+before okay we need to introduce this concept
+of message passing so how can i send a message
+across this network that i see right here
+to my friends so if i'm user 424 how can
+i share my influence with this movie and
+eventually this user how can i share what i
+thought about the movie with user 339? Well,
+we do that with matrix multiplication. So we
+will have this thing called an adjacency
+matrix, which we will call M, and we'll have
+this thing called a feature vector, which
+you can think of as an embedding. So imagine
+that, you know, it's our movie example, and
+there are only three connections in the
+graph and A can talk to B, B can talk to C
+and C talks to nobody. And then here's the
+secret, right? So we'll treat this as an
+embedding but you can call it like the
+secret feature vector. And A has a secret
+that they want to pass to B. If you do the
+dot product of m and x initial, and it's row
+-wise multiplication and summation, and I
+break it down for you if you forgot how to
+do a dot product, it's this first row with
+this first column, and you get the individual
+contribution here, the second row and the
+column, see it down here, and the third
+row and the column. And you can see that
+when we do this matrix multiplication, we've
+passed the secret from neighbor one or
+the first centroid to our neighbor. The secret
+has been passed from first position to
+second position. And, of course, we don't
+want to, like, give away our embedding entirely.
+We just want to share a little bit of
+information about what we thought of the
+movie with the movie. And with the movie
+embedding, we want to share a little bit of
+what other users thought. So we could pass this
+embedding around. Here's the second
+step. Of course, if you just do matrix
+multiplication again, you pass
+the secret on. But that's just like a
+really basic example of message passing.
+What we're doing here is a little
+more sophisticated. So the first thing
+you'll notice is that we have this thing called
+an adjacency matrix. Before, if you could
+think of our movie example, and maybe
+there were 600 users and 9,000 movies or something
+like that so we'd have 600 users as
+the rows 9,000 movies as the column and then
+you could imagine that we could populate
+the ratings in this matrix where there
+was a data point so if Alice has seen Star
+Wars and thought it was a four we'd put a four
+in the matrix right this rectangular
+matrix, and it would be sparse because nobody
+has seen every movie, but it would be okay. What we need, though,
+is a square matrix for multiple reasons, and
+that square matrix is going to be called
+the adjacency matrix. I'd like to go to
+my example here with Alice, Bob, Charlie,
+and Star Wars. In the adjacency
+matrix, you are going to have one entry for
+each user and one entry for each movie across
+the rows and the columns. And so in this simple
+example with Alice, Bob, Charlie, and two
+movies, it's a five by five square matrix.
+And we can imagine that for each user and
+movie, we'll create a two-dimensional embedding.
+And in this case it's going to be
+action and romance-ness right these are learned
+from the data but we've hard-coded them here
+just to do the math so if you look at this
+adjacency matrix you'll see that if this first
+row is alice alice likes star wars bob
+likes star wars and titanic and i'm trying
+not to move things charlie just likes
+titanic but look you have the other way of the
+street too We know that Star Wars is liked by
+Alice and Bob, and we know that Titanic is
+liked by Bob and Charlie. So it takes a minute
+to get used to this square matrix, this
+adjacency matrix. But what we're going to
+do is we'll do a very basic normalization,
+and so we could just do row sums. You know, Bob
+has seen two movies, and so we're going to
+divide this by two. Alice saw one movie
+divided by one. Here there are two
+movies divided by two, just the row
+sum normalization. And then to do the
+smoothed embeddings, we're going to do a
+matrix multiplication between the normalized
+adjacency matrix here with the row sums
+times our embeddings. And what will happen
+is that information from each movie will
+go to the users, and information from each
+user will go to the movies. We can actually
+see it down below. So here's your raw
+adjacency matrix full of zeros and ones
+just saying that it exists, right? These
+people have seen these movies. These
+movies have been seen by these people. We
+divide by the rows. Here is your
+original embedding for each movie
+and for each user. And then here is
+what happens after you do the matrix
+multiplication. You see that Alice
+takes on a 0.9. Why is that? She's
+actually going to take on the movies
+she saw. What movie? She saw Star Wars.
+Do you remember what the original
+embedding was for Star Wars? Look, she
+directly copied that information because
+she only saw one movie. So this is really
+interesting. You can come down
+here and see it in two dimensions.
+I've made this plot for you. You can
+see that when we force our neural
+network to look at the neighborhood,
+things move around. Movies are influenced
+by users. Users are influenced by movies.
+And this is a very basic example with row
+normalization. When you come back, I'm going
+to show you symmetric normalization, which
+is a more sophisticated technique which prevents
+interpolation and gives more of an aggregation
+of the information around you. More on
+that in a second.

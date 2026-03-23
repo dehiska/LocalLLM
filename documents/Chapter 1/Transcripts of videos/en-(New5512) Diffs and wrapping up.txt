@@ -1,0 +1,60 @@
+Hey everybody, just
+to wrap it up for this week, I put the
+three examples of diffs that differentiate
+between the two notebooks and see
+the differences here on the class GitHub
+page. So I wanna show you the difference
+for the extractor. The website is
+diffchecker.com. And so you'll see that
+this is the old one and this is the new
+one and I just copy pasted it in. There are
+other things like NB Viewer and other tools
+you can use, but this one's pretty easy. and
+for this one you have to scroll down and hit
+more but you'll see that for the extractor
+the things that are different is that
+we're updating the doc string to say transmission
+we're updating the schema to say transmission
+we're updating the required fields to
+say transmission and then I updated the
+instructions to say you know transmission could
+be automatic or manual, or if not listed,
+it's null. And then at the very end, I made
+sure I saved the field, which, you know, you
+saw me on the fly get wrong. And so I was
+wondering, why isn't it there? It's because
+I forgot to add it as a variable name. So
+I have a diff for all of these. This is the
+extractor. Here it is for the materialize
+main.py. You'll see that for the materialize,
+we have to add a column for transmission
+since we added it. And we also have to specify
+that it's reading from the JSON LLM file,
+not the JSON L file. And that was it mostly
+for that one. Oh, and then I named
+the file instead of listing master CSV.
+Now I have two listing master LLM that
+should run every time. And for the YAML,
+this is where I had forgotten to update the
+name before. So I had two materialized masters
+on GitHub Action. So I made that cosmetic
+change right there. I updated the name
+of the cloud function to be dash LLM and I
+told it where the file path was. I updated
+the cloud function name on GCP and told
+it where the main.py lived. And I think
+that's the end of that one. Everything else
+is the same. So as you can see, it's not that
+many changes, right? When we went from just
+a proof of concept LLM extractor and
+then added a field. We just had to make some
+small changes to our Gemini call and then
+we had to update the materialize code and
+we had to update the materialize YAML so
+that the LLM data had its own materialize
+function and it was deployed via GitHub
+Action. So, I hope you enjoyed this exercise.
+I hope you try making another field and
+updating all the right spots that need to
+get updated. And I'll see you for your project
+next week. Thanks.

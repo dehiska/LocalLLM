@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:help.anthology.com)",
+      "WebSearch",
+      "Bash(pip install:*)",
+      "Bash(python -c \":*)",
+      "Bash(\"c:/Users/owner/Downloads/Masters/Masters_Spring_2026/Advanced Deep:*)",
+      "Bash(python build_knowledge_base.py)",
+      "Bash(pip show:*)",
+      "Bash(ragas quickstart:*)",
+      "Bash(PYTHONIOENCODING=utf-8 python -c \":*)",
+      "Bash(rm -rf rag_eval)",
+      "Bash(python -c \"import nest_asyncio; print\\(''nest_asyncio OK''\\)\")",
+      "Bash(python -c \"from langchain_ollama import ChatOllama; print\\(''langchain_ollama OK''\\)\")",
+      "Bash(python -c \"from langchain_community.chat_models import ChatOllama; print\\(''langchain_community ChatOllama OK''\\)\")",
+      "Bash(curl -s http://localhost:11434/api/tags)",
+      "Bash(curl -s -X POST http://localhost:11434/v1/chat/completions -H \"Content-Type: application/json\" -d \"{\"\"model\"\":\"\"llama3.2\"\",\"\"messages\"\":[{\"\"role\"\":\"\"user\"\",\"\"content\"\":\"\"hi\"\"}],\"\"max_tokens\"\":10}\")"
+    ]
+  }
+}

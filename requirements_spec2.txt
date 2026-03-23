@@ -1,0 +1,14 @@
+# ============================================================
+# Dave-GPT — SPEC 2 Additional Requirements (Streamlit UI)
+# ============================================================
+# These are ADDITIONAL packages beyond requirements_spec1.txt
+# Install both:
+#   pip install -r requirements_spec1.txt
+#   pip install -r requirements_spec2.txt
+# ============================================================
+
+streamlit
+ragas
+datasets
+langchain
+langchain-community

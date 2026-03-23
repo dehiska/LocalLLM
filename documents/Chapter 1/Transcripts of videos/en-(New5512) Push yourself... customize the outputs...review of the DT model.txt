@@ -1,0 +1,144 @@
+One last video for
+one last task. So the other thing you could
+do, knowing that your script is running
+every hour, and I just wanna show you
+some of the other outputs because I
+haven't had a chance to show you all the
+outputs yet. And you might be like amazed,
+like what's going on behind the scenes?
+Go to cloud storage. In here, you're
+also running a machine learning model every hour.
+And I can walk through that code
+really quickly. What it's doing is it's
+dumping, it's using this data sets that's
+listings master and it is fitting a
+machine learning model and it's storing the
+predictions um every day and every hour so
+you can see the quality of your machine
+learning model over time look at here so it's
+storing this prediction csv it's using all
+information from the past and then it's
+trying to predict all the new data data
+that's there. So let me show you that in the
+script in a second. But here is the listing
+for the car, the actual price. I actually
+made a duplicative column and the predicted
+price. And you can see here, I think this was
+an old one way back when. I mean, you
+kind of get this fan -shaped pattern. This
+was with like a week of data or something like
+that, or even a couple hours of So I'm pretty
+proud of this initial model. If I go to my
+most recent data in my bucket, I can sort
+this from low to high. It'll take a minute. But in theory, today
+is December 8th. Need more coffee. and over time you should
+see the quality of your model improving
+because it's getting more and more data so
+if we look at actual and predicted price it
+looks like it's getting a little bit better
+and i have to check the logic here of how
+it's actually working but this is i mean
+when i see this pattern right away i'm delighted
+because we're scraping real world data and
+it's and it's pretty messy so let's go into
+the code and see how it's working right here
+so under my scrapers go to cloud function
+go to the machine learning model and then
+here you can see the logic so it's going to
+read listings master which is there's a hard
+-coded path here that so it refers to your
+bucket and then in this file structure it's
+looking for listings master we're using
+environment variable so it should automatically
+run on your setup and what it's doing is
+it's taking the scraped at time and it's
+converting it to a date time and it's saying
+um it should be saying that the most today
+local is unique dates minus one it should
+be the most recent day and then everything
+that's before today it is for training and the
+holdout data is equal to everything from
+today So it's like imagining that your model
+was refreshed every day at midnight, and then
+you're using that most recent data to
+predict with your model. And what it's doing
+is it's predicting the price as a function
+of the make, model, year, and mileage. And so here you actually
+have a little pipeline that will do some
+imputation if needed. It has a simple imputer,
+it has a one-hot encoder, it has a
+decision tree regressor, and then it does your
+predictions and it makes them and it stores them
+in the Preds folder every hour. And so
+what I'm telling you to do here is to think
+about how you could show off your data analysis
+skills. So if your model is, and your
+scrapers are running every day, then as you suck
+up more data, your model should get better
+and better. And so your daily prediction
+for actual versus predicted car prices
+should improve over time. So I would see that in
+the beginning, error might be high, and
+then it starts to come down, down, down, down,
+down. And R squared might be low, and over
+time, it'll go up, up, up, up, up. So as you
+are letting this thing run over a few weeks,
+it would be really cool to make some outputs
+to show how the model is doing. It would
+also be interesting to freeze a model with
+like a very limited data range, say like four
+days of data versus your model that's using
+all of the available data up until today
+so that you have like some holdout data for
+the next day to predict. And you could see
+how that frozen model does versus your live
+model. And then you could decide which model
+to use in production. Something else
+that you might want to look at is
+how to send some information from
+GCP to your GitHub. I might make
+some materials on that a little
+bit later. But if you do that,
+then you could have like a dashboard living
+on GitHub. It's not exactly what GitHub
+was made for, but we certainly could store some
+information, you know, every day or every
+week. We could do a refresh and show a graph
+of the current actual verse predicted and
+maybe some other insights that you come
+up with. So I leave this to you to make your
+own function to do some higher-level analysis
+on Listings Master. Something I haven't
+shown you yet is the Gen.AI LOM, and you
+might be dying to know what it is, especially
+since you probably got $1,000 in free
+credits for being a Gen.AI developer on
+GCP. So here's the extractor LLM, and I'm
+going to make a whole week of videos just
+on this code because it's so interesting.
+So I leave that for now, but you can go
+poke around your Google Cloud Platform
+bucket, and you should be able to look at
+the JSON-L data that's coming out of there.
+If I sort this from most recent, there
+should be a JSON LLM. And look at all
+this good stuff coming out of it,
+just to get you excited for the
+next week material. It actually gets the
+Dodge Charger, tells you what model it's
+running, it tells you when I scraped it,
+and the quality of the LLM is much improved
+compared to the simple regular expression.
+However, you must learn how to walk before
+you can run. So go ahead and noodle and
+at least make some light edits to the
+regular expressions if you want to and redeploy.
+If you're feeling bold, you should make
+a copy of the repo or make a new function
+entirely and try to store some improved
+outputs from the regular expressions and then
+compare the two. Can you get
+rid of contact information as the
+make and model? That would be amazing.
+but I leave it here for now and wish you
+luck modeling. Bye.

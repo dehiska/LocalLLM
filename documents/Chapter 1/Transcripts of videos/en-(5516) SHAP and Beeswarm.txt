@@ -1,0 +1,94 @@
+Welcome to your SHAP lecture for
+neural networks. SHAP is an incredible
+method, and I've provided some links to
+you in your readings. But here, I'll give
+you the four different flavors of SHAP that I
+like to look at. It's such a powerful
+technique. And at a high level, you know, you can
+think of SHAP as fitting coalitions of models.
+So if you only had three features in the
+model, A, B, and C, you would look at a model
+with just A, a model with just B, a model
+with just C, the model with AB, the model
+with AC, the model with BC, the model with
+ABC, and you would look at how you could
+combine the information from all those different
+models and attribute which variable is
+really driving the prediction. I'll
+make sure I have
+some good resources for you, but I'd
+like to dig into how to use this thing right
+now. So the first thing we could do is create
+a baseline for which we'll reference as
+our backdrop before we actually use the SHAP
+explainer. And so we have this deep explainer,
+which is good with deep learning models.
+And what it will do is we'll fit all those
+coalitions of models with a limited sample
+size. If you fit this on every single row in
+your data set, it could crawl. It could take
+many minutes or even hours. So grabbing
+like 100 or 200 rows is a great idea. And then
+that will inform our background. And then we
+could do the explainer on 100 test rows and
+show how the model is being applied at a
+high level to the test partition. So we go,
+we convert it to a 2D array, and we do this
+summary plot, and we extract the feature
+columns that I had before, so that way it doesn't
+say like x1, x2, x3. And here is our
+first plot. It's called a b-swarm plot, and you
+have a lot of information here. First, you
+have your variables sorted by importance
+from high to top to bottom. So the most
+important variable in terms of SHAP importance at
+a global level, looking at the test data set,
+is latitude. Next is longitude, all the
+way down to house age. And the bigger the
+SHAP value, positive or negative, the
+more impactful um uh that feature is
+so you can see it's like the model is very
+confidently the model is saying you know
+latitude is driving the prediction and it's
+upping the prediction and these are in standardized
+units so three standard deviations of
+price you could see here that there's a story
+with feature value which is relative to each of
+these columns that's lifted listed here on
+the left-hand side. So for the first one,
+latitude, you see that when latitude is high,
+which means inland, the SHAP value
+for price, house price, goes
+down. It's very extreme. So the
+farther in you go from the coast into
+the mountains, your house price goes
+down. Similarly, as you go, as you have
+a lower value of latitude, which means
+you're going towards the coast, your house
+prices start to go up. And you also have
+this cool pattern here with longitude.
+So if you are in Northern California,
+your house price goes up relative to Southern
+California. You know, it starts to go down.
+Here we have population and you can see
+that, you know, when population is very high,
+your house price tends to go down versus when
+you go out into the suburbs, maybe your
+house price, uh, goes up down here for median
+income. You see that as your income goes
+up, so does your house price. You almost
+see like this flip in colors. And, and down
+here, it's like, of course, like average rooms goes
+up, you know, house price goes up, average
+bedrooms goes up, house price goes up,
+occupancy goes up, you know, that's all
+true. but here it's kind of backwards and
+sometimes you might even see some jumbled
+noise uh in this plot but it's called
+a b swarm plot it's calculated with some
+background on train and then applied to
+test to to show how your model is
+actually making its predictions um after b
+swarm i'll talk about dependence and waterfall
+plots, but those will come up next.
+Thanks for watching.

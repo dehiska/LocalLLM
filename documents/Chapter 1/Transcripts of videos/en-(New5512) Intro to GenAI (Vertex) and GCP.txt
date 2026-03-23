@@ -1,0 +1,73 @@
+It is such an exciting
+time in analytics these days, and one of
+the big multipliers, of course, is AI and
+large language models. Someday that technology
+will be obsolete, but today it's moving
+from state-of-the-art to commonplace. And
+so I want to show you how you could leverage
+AI tools, Gen AI tools, on Google Cloud
+Platform so that you can really level up your
+data extraction game. So first things
+first, I want to show you that
+when you follow my guide,
+remember my guide? Here's my guide. If
+you go to the very bottom, I tell you to
+run a few permissions. And this is a permission
+for Vertex, which is the AI application
+within Google Cloud Platform. And
+you are going to have to update your project
+name and ID. And you also are going
+to update the timeout so that, you know,
+it has plenty of time to run because large
+language model calls can take a little
+bit of time. But as soon as you run this,
+go to your credits, type in. So if
+you go just like to Google Cloud,
+click the home page and you
+type in credits. Take the first one. you will see that you
+get a gen ai app builder credit for a thousand
+dollars and it's good for an entire
+year and so i've been working on first you get
+through to dollars for a free trial i think
+and then i think i got another free trial
+um because i asked him for like an academic
+credit or something like that and then they
+gave me this thousand dollars it showed up
+like a birthday cake on my Google Cloud
+Console homepage one day, and I was so excited.
+So I'm only scratching the surface right
+now with these first videos, but as you come
+over here just to the Vertex AI panel,
+look at all the stuff that's here. Vertex AI
+Studio, Gen AI Studio. I have, I'm just going to click my project
+right now. I have only scratched
+the surface right now and doing things
+with just like an API call to a
+large language model. But look at all
+this stuff here. If you have an idea,
+you now have $1,000, assuming that you
+get the credit too. And if you don't, email
+me and I'll see if I can get you some
+free academic credits to just leverage
+unstructured data, text, time series
+images, whatever you have. It's such
+an exciting time. And so when I wrote
+this initial pipeline, I did just very basic
+things. I decided to, you know, scrape some
+data, do some ETL, put it in a big
+CSV file, I call that materialize,
+and then build like a scikit-learn
+decision tree. The exciting part will
+be to do some more extraction directly
+with a large language model. In the deep
+learning class, we would just take the
+raw text file and do some tokenization and
+run something like an LSTM or some type
+of sequence model. Here in the data
+science class, we are going to focus on
+using large language models for structuring
+our data in a given schema. and
+then we'll leverage that structured
+data as like tabular data for modeling
+or visualization. So I'll show you how I
+do that right now.

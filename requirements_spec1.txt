@@ -1,0 +1,27 @@
+# ============================================================
+# Dave-GPT — SPEC 1 Requirements (Knowledge Base Builder)
+# ============================================================
+# Install:
+#   pip install -r requirements_spec1.txt
+#
+# Also install ffmpeg (NOT via pip):
+#   winget install ffmpeg   (Windows)
+#   brew install ffmpeg     (Mac)
+#   sudo apt install ffmpeg (Linux)
+# ============================================================
+
+torch
+transformers
+sentence-transformers
+faiss-cpu
+pymupdf4llm
+faster-whisper
+pysrt
+webvtt-py
+nbformat
+trafilatura
+ebooklib
+beautifulsoup4
+langchain-text-splitters
+lxml
+numpy

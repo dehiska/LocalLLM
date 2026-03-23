@@ -1,0 +1,101 @@
+Let's get rockin'
+on rejects and ETL. So if you've never worked with a regular
+expression, they're pretty
+handy. And this is some documentation
+from Microsoft. This is like a basic
+computer science topic. And so you'll find
+good things on regular expressions from
+Microsoft or Geeks4Geeks. If you poke around
+or even ask ChatGPT, it could probably
+come up with some good examples for you. But
+the way this works is that you are
+looking for patterns within a raw text file,
+and if your pattern matches, you return the
+information from the first hit, and you
+store it in a CSV file or a JSON file for
+later. It is not the most elegant solution.
+However, it is a very transparent
+solution, and it's rules -based, so you can
+explain it to everybody. And if you try hard
+enough, you just might be able to customize
+this and tweak it even further to do
+a lot without deep learning models. So why
+don't we get started and look at a basic
+text file and see if we can extract
+useful information related to price, year,
+make, and mileage. Eventually, I'll
+have you build a predictive model that
+predicts price as a function of year,
+make, and model. and mileage. So we'll get there in a little bit. So for each file, we
+have this text file, and we have to surf
+that text file with our ETL code right here.
+And so what it does is for each text file that
+exists, you have these three regular expressions
+that are simple, and then you have a
+more involved one later on. And so the first
+one is to find the price. And the way that
+this regular expression works is right here.
+And I'll zoom in just so you don't have to
+squint your eyes. Okay. The first regular
+expression is right here. And if you haven't
+worked with a regular expression before, as
+I was saying, you can come over here to some
+Microsoft documentation and it will walk you
+through it. So it is looking for things that
+match. So for example, you might be finding
+a numeric, you might be finding a string,
+you might be finding white space to the left
+or to the right. You could read this on
+your own, but I think you will learn a lot
+by doing by looking at my code. So here we
+have this price regular expression. And so
+here is the guts of the expression, and we'll
+break it down for you. We're looking for
+things that look like a dollar sign followed by
+information, a dollar sign followed by some
+space, followed by some information. And
+this is actually a bullet, and it might
+need to look like that. There. And so here, first,
+we are looking for a literal dollar sign.
+So a price that starts with some type of
+currency. So we're looking for the dollar sign,
+and then we're going to see if there is
+white space next to that dollar sign or not.
+Because, you know, depending on how someone is typing
+in the information into their Craigslist
+ad, they may hit a space by accident,
+and we don't want the code to fail just
+because someone put a space in. After that,
+we are capturing all digits or a comma that
+comes after the white space or the dollar sign.
+So this is a capture group in the square
+brackets right here. And we add everything
+until we have white space or some word
+or something else afterwards. And the way
+this works in practice is that we set a
+variable, or we set a list of attributes, I
+should say, called d. In here, it's a
+dictionary. And we're going to update this dictionary
+with information as we get new results.
+And so we will update the price attribute,
+and we will return whatever comes out of
+this regular expression. we'll make sure that
+we replace any commas with nothing and then
+we'll convert the whole thing to an integer
+so that the data is ready to go in for
+modeling and visualization that way you don't
+have to worry about data formats so this
+is kind of like i would call this silver level
+data because you're taking that raw data
+the text file and you're doing some light
+processing it's not perfect for modeling
+just yet because there might be some messy
+things like you saw make and model for contact
+information. We're going to have to fix
+that a little bit later. But here we're able
+to get the price. So it goes from
+this $12.995 to a simple integer,
+which is $12.995. So that is the first
+regular expression. I'll do videos on
+the other ones next and maybe we'll go
+a little faster.

@@ -1,0 +1,151 @@
+Fantastic. So now that
+you have been refreshed on dropout, let's go
+to some light EDA. And, you know, I was
+trying to use the scikit -learn data set, and
+it was giving me some problems. And so, like,
+I had written this notebook, and then,
+like, for some reason, I was getting this 403
+error. So I have a little bit of a hacky type
+of treatment of this California housing data
+set that's over here on the left-hand side
+from Colab. And so what I did is like,
+these are the regular names that are in the
+California housing data set and Colab, but I
+wanted it to look like the scikit-learn fetch
+data for housing. And so I just, you know,
+changed all the names. Something you should
+know, right, is that for total rooms, they
+have like average rooms. And I think another
+variable, they normalize by quantity, but it
+really doesn't matter. because it's just a
+standard regression data set with a decent
+signal in it that allows us to prove a concept.
+So that's why you have some gymnastics
+up here. We'll call it housing. We'll rename
+it. And now the California housing data
+set from Colab looks a lot like the one that we
+see in Scikit-learn. We could do some
+EDA on it. One of my favorite things is
+to do a bubble plot. And so I'm going to
+look at medium income in this column. You
+could play in this data frame, you can play
+with other columns if you want. And the
+secret sauce here is to, let's see, actually,
+this might be average rooms. I might have
+been messing around. But you can choose any of
+your variables here for the size of the
+bubble. And then for the color, oh, it's
+medium income. So that's why it's two different
+things. I have the lat long of the
+coordinate, I have median income, which will be
+the color palette, and the size of the bubble
+is average rooms. that's pretty cool and
+so this plot is like having four-dimensional
+information right so the bigger the bubble
+the bigger the average rooms and the color
+of the bubble is the median income how
+cool is that i love bubble plots so that's
+just some fun eda what's nice about this problem
+is that there is um a lat long coordinate
+and so there's some spatial information
+in here and of course those spatial features
+are going to be important as like latent
+features that describe things in different
+parts of California that we don't have
+data on. We're going to use this data set and
+eventually teach our model to say I'm
+confident in predicting in this region of California
+or I'm not confident predicting in this
+region of California and we'll be able
+to disentangle which part comes from the model
+and which just comes from noisy data and
+the process. So we might have to collect
+some more features for modeling. More on that
+in future lectures. Let's go ahead
+and get down to this functional API. In my 5509 class, I teach the sequential API. Now that you have
+some experience with, you know,
+dense layers, convolutional layers,
+pooling layers, recurrent
+layers, so on and so forth,
+embedding layers, we can kick it up a notch
+and use the functional API, which gives you
+more flexibility. And it's very similar
+to the sequential API, but look at how, you
+know, this X from the previous layer is
+carried down. That's the difference between the
+sequential API, I think. You know, you have
+to like keep passing things forward versus
+the sequential API. I think it just references
+the layer that happened before it. So
+here's our standard model. And you can see that
+this model will take x shape one rows and
+columns so it says this is the number of columns
+of course there's nothing here because
+you get to specify a batch size later so
+this is none and our california housing data
+is going to go into 128 layers uh or uh i'm
+sorry it's going into a dense layer uh that
+has 128 outputs and so our eight or ten
+dimensional space is going to become 128 dimensional
+space. It'll go down to 64 dimensional
+space and then squish down into that final
+output node. And we have dropout all between.
+And here, dropout is only used during
+training. It does not work during the predict
+statement. And so while you're training, dropout
+will work and it will turn off random
+connections in the network. It'll turn off 10% of
+them between these two layers. However, when
+we go to predict, the model will have been
+completely fitted, it will have converged,
+we've just returned the best weights, and then
+we go. So here are the other things that
+are important. We do a scalar transform on
+x, and so here we will just do a standard
+scalar. So you subtract the mean, divide by
+the standard deviation. We could have done
+the same thing here with like a Y scaler,
+but since scaler is often applied to
+the feature space, I think that's why we're
+doing it this way. We'll call the model
+here. We'll say make simple model and accept
+all the defaults so it's ready to go. If we
+wanted to jazz this up, we could use dropout
+as one of the keyword arguments to the function,
+or we could change the number of hidden
+units and allow you to do that. But that's
+fine. we go when we fit our model we'll
+use a batch size of 128 with a validation split
+of 0.2 100 epics uh here there is no early
+stopping because it's just a you know a dummy
+example we'll plot our learning curve and
+see that generally it does converge maybe it
+could even went a little bit further but it
+looks good um actually you know if i was doing
+this the right way i'd probably do some
+early stopping and stop it like here because
+that's where the uh training loss and
+validation loss are the same so yeah 100 epics it
+went all the way out uh maybe did a little
+overfitting but whatever we go we fit our model
+so here we're going to predict on x train
+and then squeeze it so that we can get the
+um predictions that are standardized then we
+have to unstandardize them by multiplying by
+the standard deviation and adding the mean
+previously remember you subtract the mean
+divided by the standard deviation to get
+something normalized we'll make our scatter plots
+and for fun i'm going to highlight a funky
+row that i'll pay off later and you'll see
+that you know this neural network fits very
+well you know probably i should have used an
+early stopping callback i will in my next
+notebook but you see good agreement between
+training and validation. And you see the 45
+-degree line, which I love in all of my classes.
+Make sure you have a 45-degree line and
+similar x and y limits. Let's pause it
+here because next we're going
+to go to Shapp and talk about
+interpretability.

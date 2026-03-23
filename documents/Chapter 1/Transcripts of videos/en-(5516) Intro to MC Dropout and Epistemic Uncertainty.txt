@@ -1,0 +1,62 @@
+Welcome. In this series
+of lectures, we're going to kick it up a
+notch. We're going to go from a vanilla dense
+neural network that maybe was trained with
+some early stopping that you interpreted with
+SHAP. And we're going to say, what does my
+model know? And what does my model not know?
+And using the random forest analogy, where
+you have an ensemble of decision trees, here,
+we're going to have something that feels
+like an ensemble of neural networks, But
+it's not going to require us to fit 100 or 200
+individual neural networks, which would
+take a long time. What we're going to do is
+fit this model once with dropout, and then during
+model inference or testing, we're going
+to apply dropout such that we generate, you
+know, with 100 stochastic passes, we will
+generate 100 stochastic predictions, which will
+form a distribution of predictions from your
+model. This is called epistemic uncertainty
+or epistemic variance or doubt, whatever
+word you want to use. The point is, is that
+we'll take our calibrated network and then apply
+dropout during the testing phase, which will
+generate a distribution of outputs. And you
+can see right away that for some houses
+like that row 82 I talked about in the
+other video, we get this massive spread from the
+model saying, I don't know. So you had I
+don't know coming from your SHAP values, and
+now you're going to have this uncertainty coming
+from actually running the model in inference
+mode, giving this distribution of outputs,
+and we'll interpret these models differently
+too. We'll look at the size of the
+intervals. We can see whether or not they're covered
+or not. It's really exciting. So without
+further ado, welcome to your lecture on
+Monte Carlo dropout and epistemic uncertainty.
+note that this is only one half of the equation
+so if you uh only fit uh this monte carlo
+dropout for uh your model with a single
+output node you're missing something and this
+week you are going to be missing something
+because i just want to get you comfortable
+with applying dropout during the testing
+phase because it's non -trivial and requires
+tuning uh in next week's lecture i'll introduce
+aleatoric uncertainty, which actually requires
+a different architecture to itself with two
+output nodes, one for your prediction,
+one from the uncertainty of the data. And we'll
+cover that later on. So today, it's just
+that same old network that you know and love,
+this neural network, that looks like this,
+except it's going to look like this
+during the model testing phase. So
+I'll stop here. I'll start a new video
+and we'll dig right into the functional
+API call for this epistemic
+uncertainty. Stay tuned.

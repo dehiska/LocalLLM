@@ -1,0 +1,57 @@
+Okay, so the last
+thing we need to do is consider some of the
+metadata from the genres. And so you know, like
+I showed you last week, we can do this
+multi-label binarizer and create a one-hot
+encoded vector of the genres, and then
+we just have to attach them somewhere in our
+network. And so we have the genres converted
+to a tensor, and we can take these
+genre features and concatenate them with the
+moving embedding weights later. And so that
+way, when we're going into our final dense
+layers, we have the embedding for the
+movies, for the users, and for the genres.
+And the genres are not going to participate
+in any of the smoothing that is happening,
+as you can see here. it's just the this is our
+embedding layer and into the embedding
+layer is just going to be the user weights
+and the movie weights no genre in the
+smoothing it's just part of the network to help
+it converge and so as this thing is
+running and running and running and of course
+I'm going to max out the epics later we're
+hoping that this model fits a little bit
+better So when you're watching this later
+on, I encourage you to see the output. It has
+been prettier before. I just wanted to make
+sure it would run in time for my videos.
+And what you'll see is that, yeah,
+incorporating the graph structure can help. You
+just need to make sure that your network is
+tuned appropriately. So five things that I would love for you to do. One, print the
+summary of every model, and then
+see if you can make a little visualization
+for how this information is
+coming together. You should see how
+each method affects the similar movies
+to Toy Story. So look at the embedding
+for Toy Story and go find the
+movies similar to it with and without
+the genre vector. See if the graph
+structure helps you. I also thought it'd
+be cool if you watched how the Toy Story
+embedding would update over time or even Alice
+and Bob if you wanted to incorporate like
+a real like dummy toy example. but it'd be
+cool to be like see how the weight matrix is
+learned and how the embedding would change
+for a certain movie or for a user i thought
+that'd be a really cool animation in experiment
+three try updating the dense layers and
+experiment four maybe you could put in the
+content vector that we talked about from bert
+instead of just the genre vector so with
+that i wish you happy modeling and welcome to
+graph neural networks

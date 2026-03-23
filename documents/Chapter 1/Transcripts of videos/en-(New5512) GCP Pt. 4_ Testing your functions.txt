@@ -1,0 +1,173 @@
+Okay, so now it's time
+to test everything. If you go, you're
+here in Cloud Run Services, they're
+all listed here, just so everyone's on
+the same page. Let's start with the
+Craigslist Scraper and you can go
+up here to test. There's so many
+cool logs and stuff that
+you're gonna get familiar with,
+but here is test. You'll come over here and say test in Cloud Shell. The command line
+interface code will be there. it says test your
+scraper look this is my project ID it's
+just a web link and I'm gonna while that's
+going I can go here to storage cloud storage
+to buckets and you will see the bucket created
+for your project my scrapers v2 and then
+in here look this goes to a folder called
+scrapes this came from that scraping code
+here it is the time and date right now and
+here they come oh my gosh they're all coming
+in from craigslist so if i go to i don't
+know one of these i should be able to find
+this car download a 2012 buick lacrosse do we
+have a buick lacrosse a lot of teslas just
+popped up we had to go back to like uh
+things from this hour if i have to look at where's the Buick. Oh, I clicked electric, maybe. Just newest. I'm not a pro. Here, we can
+put them all in. Apply. Maybe that's why we're not seeing the Buick. Didn't that used to
+be Buick's? There's definitely a
+Buick here. I feel like it showed
+me the Buick. What's their
+motto? though. Maybe it's scraping
+like a hundred of them. I'm not going
+to find it right away. I feel like it
+should be here. I'll try one more
+time. There it is, the Buick.
+Show me the Buick. Yeah, no credit, no problem.
+I love Craigslist. That's our old
+Mercedes-Benz one. Here's the Buick. Show
+me the Buick. It's right here. We just
+grabbed it, and it said, look, I
+found 286 listings on Craigslist and
+I dumped them here. And that's so
+satisfying. Then we can run our extractor and
+it's going to convert it to a JSON-L file.
+So you can click test. It'll give
+you the command line code, test in Cloud
+Shell. Hit enter. And what it's going
+to do is it's going to read that text file
+and it's looking the way that I've written
+it right now. And I'll have other videos on
+this where you can play with it is that it
+will look for you know the make and then it
+will just take whatever's next the model it'll
+take what's next for mileage it's going
+to look for the word mil or km for kilometers
+and it's going to look to the left
+or the right and it's going to find anything
+that's a number and if it has a comma it'll
+remove the comma and store the integer um
+it looks like it ran it processed 50 of them
+it skipped some that were existing and it
+wrote 36 JSON files. 50 minus 14 is 36. So if I go back
+to my bucket, cloud storage, buckets, under scrapes, oh, refresh. I think that it
+should go under something called
+structured. Yeah, here it is. So I had scrapes
+for this is structured.
+Here's the run ID. and you know i
+think this first one should be the
+buick right so we download it we open
+it i've been looking at cars for weeks
+is this the buick i can't tell looks like
+this scraper wasn't so good it got the
+price and it got the mileage but look the
+the make is contact and the model is information
+and i've left this kind of crappy on
+purpose because i want you to make it better
+and so can go in the code and update the
+regular expression with your favorite large
+language model and make it better and then
+there should be a bunch of them here though
+right there are 36 json files and what i
+do the next in my next function going back
+to cloud run services i'm going to run
+materialize and that will just take all 36
+of those json files anything that exists
+in those run ids it sticks them in one
+csv file so it will create i clicked
+test now i'm going to click test in cloud
+shell and that command will come down here
+into my shell enter and it will save
+it as one giant csv file so i'm
+going to go back to my bucket cloud
+storage bucket it's under structured
+and see how it says out of date i'm going
+to hit refresh datasets. I call it listings
+master. If I download it and open it, it
+should be 36 rows of 36 cars. And you know
+what? It is. And this, you know, when I first
+ran the extractor, I was like, oh, it's
+not doing so good, but it's like, it's totally
+fine because you guys are going to make
+it awesome later on. Right. Sometimes they get the Hyundai Elantra. This is West Haven. Actually, I used to
+live in West Haven. Toyota Camry, some
+of them are good, some of them are
+bad. But what I liked right away was
+to do, like, price versus mileage
+as a scatterplot. You can see that there
+are 50 rows. There might be some duplicates
+here that you can filter out later. But
+if you do price versus mileage and make a
+scatterplot, it should have a cool relationship.
+Look at that. So as the mileage goes
+up, the price goes down, even with this,
+like, crappy data. I thought that
+was very exciting. So you materialize
+it, and then later, I have one more
+called the machine learning one. So go
+to Cloud Run Services, and here's training
+your decision tree model, and I'm
+going to say test. Looks like it ran.
+Oh, you know what? It might have ran
+if the data existed. Should we go check? Since it's on a cron job, it might have
+ran already. Cloud Storage, buckets. I have to go back one. I'm going to hit refresh. If it didn't run
+on the cron job, I have to test it on
+the service. I have a feeling I might
+have just missed it. Yeah. Let's go back
+to Cloud Run Services. And this is going to be
+a good one. I'm going to go back to good
+for you to like make your mental map right
+it's like the my mouse finding the cheese in
+the middle of the maze you'll get better
+where uh testing where everything is here's
+training our decision tree i am going to run test
+since i missed it this must have ran and not
+had any data i bet if i looked at the logs
+it would have an error go build a model it's
+going to say oh maybe there's no data from
+yesterday that might be the problem but
+it'll run so anyway that kind of concludes what
+I wanted with this set of videos it was
+just do as I do and what you did is you cloned
+my repo that's me and Rohit by the way I'm
+not sure if I showed that before this Rohit
+with me and my kids originally I was excited
+to have my kids and I was like oh there's
+Rohit but now it's like I'm so glad Rohit's
+my background with my kids because we work
+together all the time um but anyway you cloned
+my repo and you updated all the variables over
+here in github action so it matches your
+project but otherwise it's like you took my
+code you were able to use my code right now
+and you're able to scrape craigslist and you're
+gonna have so much fun with this like making
+a little bit better playing with the large
+language model um maybe scraping something
+else and doing some cool visualizations
+like the world is your oyster now that you're
+up and running with this awesome gcp guide
+so i wish you luck and uh you know what i
+would do if i were you i would just stop this
+video go back to the first one delete your
+repo delete your project or make a new project
+and call it v2 v3 v4 and do it again just to
+get some practice with all the permissions
+and how GCP works. And if you could do it
+faster and faster and faster, I think I did
+it in about 20 minutes. You're gonna be
+really glad you did because you'll have
+learned something. So thank you for watching.
+I hope you enjoy GCP and GitHub
+Actions. On to better things and other
+videos. Bye for now.

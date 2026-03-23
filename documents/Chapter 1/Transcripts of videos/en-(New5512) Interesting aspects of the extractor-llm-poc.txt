@@ -1,0 +1,182 @@
+hey, welcome back.
+Before we go playing with the script, let's
+understand it in its entirety and understand
+the important aspects. So text data, it
+really is like the new oil. Text data, I
+don't know. I used to just like throw it
+away, especially like 10 years ago. If it
+wasn't numeric, I couldn't use it
+directly in my models. I didn't like the, I guess maybe I
+just didn't know how to work with
+besides like making word clouds 10 years
+ago. So just text data wasn't very
+interesting. If it wasn't a number,
+it wasn't useful. Today, like text data is
+unlimited in its utility to help us
+extract important insights. And so
+we can use raw text files, feed them
+into large language models, and they give
+us useful outputs. I'm going to show
+you how to customize the large language
+model so that it's giving you
+useful information. as useful as it can be. So what happens is
+that we've already got our pipeline on the
+side and this large language model proof of
+concept is just a little bonus for you. And
+so what it's doing is it's taking the path
+of the existing JSON and it's taking the
+text file of a given listing and it's calling
+Gemini to re-extract the same key fields
+that are present in that JSON. I'm explicit
+with it. I'll show you how it works in a moment.
+And then it writes a sibling file into
+a parallel folder path right next to the
+original data. So I wanted to see if I could
+make a cleaner data set that then I could
+use for modeling later on. I didn't want to
+completely turn off the reject stuff. I
+just wanted to have these two things running
+in parallel. So I could tell a story
+about old school methods for data processing
+versus new school methods for data processing.
+And that's what you see in your bucket on
+Google Cloud Platform for a given day. If
+you click the run ID, and I'll just go to
+the most recent one, you'll see two
+folders, JSON-L, JSON -LLM. JSON-L is the
+original rejects data. JSON-LLM is
+the stuff that's coming out of
+Vertex AI or Gemini. So here, first things
+first, what makes this code awesome?
+Well, first and foremost, you've got your
+environment variables at the top. So as
+long as you followed my guide for GCP
+in the beginning, this thing is going
+to run. In the future, although
+Vertex is the only one that's supported right
+now with Gemini, in the future, maybe
+you could use, you know, like ChatGPT
+or Claude or some other large language
+model in the future. Here is how we ensure
+that we get consistent output. I have a lot
+of friends who work in industry and properly
+formatting the output of the LLM is
+everything when you're trying to use LLM as
+an accentuator in your business. So if you
+just give it a file and say, hey, describe it
+for me the formatting can change over time
+and it's sloppy and then it's hard to pull into
+a database or visual visualize when you
+give the schema meaning that you give the
+variable name and the data type that allows
+your data to come out more consistently which
+allows you to do the consistent business
+things like visualization and modeling so here
+we will specify a schema for the variables
+that we're most interested in, the price,
+and of course we're going to try to predict
+the price as a function of the year, make,
+model, and mileage. Some variables are
+integers like price and year, and some variables
+are strings like make and model. And here in
+this required field, we're going to force
+our large language model to make sure at
+a bare minimum that it predicts, that it
+extracts those things. These things should
+appear in every listing, the price, year, make,
+model, and mileage. Later on, we'll try
+to add some other things, but maybe
+we'll leave them as optional so that
+ChatGPT or Gemini isn't tempted,
+actually Gemini in this case, so Gemini
+isn't tempted to make up data to try
+to make us happy. By saying a temperature
+equal to zero, you're telling your large
+language model that it's just the facts and
+you're saying that if there's no data then
+it will be nullable nullable uh true allows
+for no data to be populated if it doesn't
+exist and here what else is interesting this
+is our prompt extract only the following fields
+from the input text return a strict json
+object that conforms to the schema that way
+you can imagine that if everything has the
+same format we can concatenate everything
+into one big data set we're going to put it
+in a csv file but if you wanted to you you
+could explore putting it into big query on
+gcp and you're going to keep the data types
+correct so this will be like gold level data
+do not infer missing data i guess the
+difference between gold and silver is if there's
+missing data so if we put some imputation
+on on top of this then it would be perfect
+but i do that in my modeling step so maybe
+this is like silver level data uh robust tries
+so we say if we get an error like the
+resource is exhausted or there's some internal
+server error or you know we had a timeout we'll
+try to run the model three times and so
+that way um that way we don't treat one flaky
+large language model call as a crash of the
+whole job and um if we have an error we
+make sure that we put in some sleep time i
+think sleep is defined at the top of the
+notebook post-processing we want to make sure
+that the outputs are ready for modeling and
+visualization and so we have these integer
+and string functions that we wrote ourselves
+you'll see these in main.py and we'll say
+if it's an integer strip out the commas turn
+it into an integer and we do that for price
+year and mileage and then otherwise we strip
+white white space and make and model will
+just be single words. Lastly, you know, I told you
+that you have to use the JSONL file, that
+original one that comes from the old school
+rejects type of thing. It's only used to split
+the file path. And so I see an opportunity
+in the future. I'll talk about this, you
+know, as like next steps for improvement,
+but you probably don't even need to
+reference the old data since you're not even trying
+to pull the schema you're explicitly
+defining your schema up here so i think
+that it would be useful for you possibly to
+update this script to make it a little more
+robust but anyway this copies the file path
+and then lastly three other things that
+are in this data are the lom provider the
+model and the time that you ran the model. And
+this could be useful for auditing or
+debugging purposes. If something starts going
+haywire in the large language model, you
+know which model it was, which run it was,
+and could you rerun with a newer model and
+compare the outputs and get even better
+results, right? Our model, it's 11.03 right
+now on December 8th. So our model is
+running right now with this version of the
+model. Two months from now, a new
+model might come out and we could go, if
+it was useful batch process all the
+legacy outputs update the model and then
+predict the new data that is a business
+decision of whether or not you want to pay
+to do the job but it seems like it might be
+a good idea to do so lastly overwrite logic
+if you look at the top of main.py you have
+some things related to do you overwrite and
+at first it says yes if you don't want to
+overwrite anything, don't do it. So I'll
+pause for now because this was an overview
+of all the interesting aspects of that large
+language model code. What's most exciting
+to me about this again is that this isn't
+a one-off standalone thing. This is a
+continuously leveraged piece of code that's
+being served up in production. So I hope
+you've enjoyed this video. When you come back,
+I'll show you some interesting things that
+you can do and then maybe we'll try to
+implement them together.

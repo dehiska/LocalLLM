@@ -1,0 +1,117 @@
+Welcome back. So cosine
+similarity isn't perfect, but
+it is useful. Some people want
+to know if you could use correlation,
+and you can. There's just an
+extra calculation involved with
+subtracting the mean. But I want to show you
+why cosine similarity isn't exactly perfect
+just out of the box. So imagine you
+have two raters, user A and user B. They
+rate all the movies fives, and user A,
+I've seen 10 movies. User B has seen 100
+movies, and they share five movies in
+common. And so you can imagine that
+you have a 1 by 5 vector for each of
+them, and it's just full of fives. If
+you do the element -wise multiplication
+and summation dot product, you get 125
+for the numerator. But for the denominator,
+the norm is the square root of all of
+the ratings. And so here, if you saw 10 movies
+times 25, you get 15 .8 versus down here,
+you get a 50. And so when you do the Euclidean
+norm, you know, the magnitude of A times
+the magnitude of B, or sorry, the length of
+each vector, then you get a 0.15 similarity.
+And so it's really penalizing. If you
+guys haven't seen the same movies, the same
+exact movies, then you get a low similarity.
+But that's unfair because maybe I'm a new user
+and you might be an experienced user. So
+maybe you've seen 100 movies. I've seen 10
+movies. But like what if 9 out of 10 movies
+that I've seen, you rated them highly just
+like me? Then we should be friends. And so
+that's where we can do something called count
+overlap or significance weighting. And so
+we count how many movies we've seen. So,
+for example, if I've only seen 10 movies,
+but you saw nine of the 10 movies that I saw,
+our overlap is high. Nine divided by nine
+plus some constant, which is like
+five or 10 to just prevent overfitting.
+And so even in this example, if we saw
+five movies, right, it'd be five plus
+five plus five divided by five plus five
+or ten down here. And you multiply
+the penalty by that quantity to boost the
+similarity metric. So that's a way that you
+could be friends with someone who's seen
+more movies than you. You could also
+do adjusted cosine similarity. So as I said before, you know, cosine
+similarity just says we kind of point in the
+same direction versus if you want to
+standardize everybody's score, you could
+subtract the mean as it's showing right
+here. And so that's a little bit of a sweet
+spot for adjusted cosine similarity. And
+I'm sure that there's a package that will
+do that for you. Okay, experiment two,
+more epics. So this is still
+just collaborative filtering. We're
+defining and embedding for each user
+and each movie. and there are
+no dense layers or anything like
+that. You're just doing the
+embedding layers. And for our
+recommender net, we're just going to
+fit it with a small learning rate and we'll
+run it for 200 epics and we have an early
+stopping callback. And so if we
+run the model, we see that,
+yes, loss goes down. I think
+the loss is a little bit improved
+than before. But when we go looking
+at Toy Story and we're doing cosine similarity
+to find like the closest moving closest
+movies to Toy Story um you know it's like
+Battlestar Galactica I feel like these might
+be like blockbuster hits or something like that
+but it's not really similar to Toy Story
+you know in terms of content so if we take
+these embedding layers for experiment three
+and we we take the user embedding and the movie
+embedding and then we have maybe like a
+one hot encoded vector on the side of all of
+the genres then maybe that will help us uh
+later on of course we can't just do the um
+individual embeddings and take their dot product
+because now we have the genres over on
+the side so our our dimensions have expanded
+but if you concatenate everything and then
+use that as input into dense layers that is
+where you get a lot of predictive power and
+in fact it might even overfit on the genre
+a little too much but that's a sensitivity
+analysis you have to kind of make um as you're
+building your model and and um something you
+have to be willing to risk so like if you're
+working in another field and you have
+something that looks like the genre data that's
+one hot and coded if it's just fitting on genre
+do you really need an embedding for each
+person and each um movie if you're just going
+to cluster based on genre or do you get
+some extra special sauce from the embeddings that
+are learned for each movie and each user
+that's something that you have to try on
+your own and that's why you know i always like
+to think of modeling in terms of experiment
+it's experiment so like easy models and then
+more sophisticated ones i didn't do just
+like a genre only model but you could certainly
+do that as a baseline and see if your hybrid
+neural factorization is better than that
+baseline So when you come back, I'll show
+you what it looks like.

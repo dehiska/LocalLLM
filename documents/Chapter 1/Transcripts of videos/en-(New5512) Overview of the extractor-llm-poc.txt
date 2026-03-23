@@ -1,0 +1,106 @@
+So let's start
+at the beginning. We'll go over to
+our bucket and just see what's been
+running behind the scenes for a couple
+of weeks now. And so if I go
+to the bucket and I sort from
+newest to oldest, let's see, I'll go
+into structured. And then for
+every given date, this is running on, let's see if I
+can go here for the most recent
+date here is an example of
+the old json data and I'll see if I can
+open this in a new tab so we can look at
+the same thing at the same time and evaluate
+the quality so I have this file here
+json l and I'll see if I can download
+it and open it here and look it's
+actually pretty bad because it
+says contact information is
+the make and model the price looks
+okay and then if i go over here
+for the same listing see how
+it has llm as the suffix we could try
+to open this at the same time and
+you'll see that it's actually a dodge
+charger the mileage is good the price was
+good and the year was good from our like
+legacy rejects but the make and model
+was difficult and instead of having
+like a lookup table or some like fuzzy matching
+or things like that the large language
+model was able to do it itself so let's go to
+the raw data for this file as well so that
+we have consistent information and can see
+the raw output so it's under scrapes we'll
+sort from low to high and I'll just grab
+that first listing. This looks like the correct one.
+I hope it is. Dodge Charger, right?
+So you know the regular expression, you know,
+looked for 2017, but then look, since
+this is all capital letters, our old regular
+expression looked for two proper case
+words side by side, and since these were
+capital letters, it was ignored, and it
+looked like it found, where's the first? It
+found contact information here as the first
+two words that were back to back. If it went
+further down, right, if it was able to go
+after the year and then look for two
+proper case words, our rejects might have
+worked. Maybe you've done this as an
+enhancement to the old one. But it was the
+large language model that was
+able to get that. I would like to show
+you how this thing works. And so let
+me go into my repo, and I'll pull up the
+main.py for my LLM. So here it is,
+extractor LLM POC. Requirements, you need
+to have vertex.ai, and you need to make
+sure that you run this last bit of code
+in my guide here. And so if you go into
+main.py, you will see a lot of familiar
+things. You'll see the environment variables,
+and then you'll see a lot of code to get
+the LMM up and running, and it will also
+have some interesting things on the schema
+and the instructions. So as you look here,
+you can imagine like going into Gemini or
+ChatGPT or any other large language model and
+you could give these instructions like, you
+know, copy and paste the Craigslist ad or
+attach it and say, hey, ChatGPT, extract only
+the following fields from the input text.
+Return a strict JSON object that conforms
+to the provided schema. And you're actually
+able to attach the schema right
+here. Response schema ties to
+schema defined above. If a value is not
+present, use null. Integers are for price
+here in mileage, prices in US dollars, mileage
+in miles. Do not infer values not explicitly
+present and do not add any extra keys.
+This is really strong to prompt engineering.
+You'll see things like temperature equal to
+zero. That means it really should not
+hallucinate or be creative, although that's not
+a given. You also see things here
+like max attempts. LLM calls can
+sometimes be flaky. I mean, for example,
+have you ever used, you know, Gemini or
+ChatGPT and it gets lost in the middle of
+its thought and you have to hit refresh
+and it comes up later? same thing happens
+here so we want to make sure that we make that
+available and then we have a lot of
+interesting parsing so and formatting before
+it goes into the model so what I'd like
+to do is to show you some interesting things
+about this I have it in my notebook
+here and I'll start a new notebook and then
+maybe we can make some edits to this and
+actually update the materialize Cloud
+Function so that it's actually using
+the large language model data and not
+just the Rejects data. So stay
+tuned. Here we go.

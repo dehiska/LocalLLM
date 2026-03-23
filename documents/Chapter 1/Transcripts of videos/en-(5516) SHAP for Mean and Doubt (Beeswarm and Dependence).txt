@@ -1,0 +1,108 @@
+Okay, let's turn it
+on to SHAP. So the most exciting part
+about SHAP is not just looking at the
+mean response, it's looking at the SHAP
+and the uncertainty. And there are a few
+different flavors of plots we can make
+with SHAP. We can make the B-swarm plot,
+we can make the dependence plot, and we
+can make the waterfall plot, and we could
+do it for the mean, and we could do it
+for the epistemic variance. So we have
+all these things that we can unpack.
+So let's get started. First things first,
+let's look at the mean. So this is like, what's
+driving the model's prediction at a
+high level? And you could say that median
+income is driving the prediction. So if your
+income is low, then your SHAP value for
+house prices is negative versus if your
+income is high, your SHAP value is high.
+And, you know, if your latitude is low, that
+will give you a higher SHAP value versus if
+your latitude is high because it's pink,
+that will give you a negative SHAP value.
+And I brought up a map of California. So
+it's like, right. So it's like as latitude
+goes high, then that is actually moving
+you towards the coast. Right. So let's come
+into this one. Latitude. As latitude is
+high, it's actually saying that you have a
+negative value versus longitude. If your
+longitude is high, it's giving you a
+negative value. So maybe, you know, there's
+definitely this geographic pull that's
+happening. It's also a function of the samples
+that were drawn. But this helps you
+tell a story of what's going on. As your
+bedrooms go up, your shap values go up. As
+your occupancy goes up, your shap values
+go up. House age goes up. Maybe these are
+nicer, older houses versus newer, you
+know, junkier houses. But what you can
+also do is make a B -swarm plot for your
+uncertainty. And this shows you the SHAP
+value on the uncertainty is really driving
+the uncertainty. So what's driving,
+where is your model having the
+most uncertainty? Well, you're
+going to have some for population.
+Population can really swing this
+thing wildly. So can the geography. And so can the income. These will drive the
+uncertainty of your model because maybe,
+you know, some high income areas have
+some funky houses. Let's see if we
+can open these up a little bit. So we
+have our median income. This is just
+for the mean. This looks like what we
+covered last week. If you squint your
+eyes, you can actually see the distribution
+down here, and you can see that as
+median income standard deviations go up, your
+SHAP value goes up. But the epistemic doubt
+also shows you that here, down here, where
+there's the majority of the data um when
+when it's houses that are close to the
+average income your model's not really
+confused versus in the high income areas it could
+be very confused that is a nice nugget
+of information of course you can auto color
+this and it will pick some interesting uh
+column to do it by it looks like it's picking
+longitude for this one and and you can
+see um when longitude is i don't know i
+guess there's a story here um that longitude
+at the lowest level has the highest doubt
+and longitude go to your map of california
+for the lowest level would be like down
+here in uh you know san diego and and la
+and all this stuff you could force the color
+if you want to So for example, here's
+the SHAP value for latitude. And so where
+latitude is negative, which would mean,
+latitude is negative means that you're
+going inland. as you're going inland
+then your shat value is actually positive
+contributing a positive number versus
+if you're going towards the coastline maybe
+it's a little bit negative uh but if you
+cover it by longitude this would be coastal
+so if you're sorry this is north longitude
+would be north south so this is like
+northern areas that are coastal are getting
+the high prices versus coastal areas that are
+south are getting a negative treatment
+it's really it's really hard to balance
+latitude and latitude sometimes but another
+thing that's interesting here is to to do the
+plot based on the uncertainty so instead
+of looking at the mean you're looking at
+the uncertainty here and this will show you
+that your model gets very confused at
+negative latitudes look at the spread you
+get some really high values and similarly
+in certain latitudes your model has like a
+giant value here which is driving the
+uncertainty we can inspect the individual rows
+and do waterfall plots, and I'll save that
+for this last video.

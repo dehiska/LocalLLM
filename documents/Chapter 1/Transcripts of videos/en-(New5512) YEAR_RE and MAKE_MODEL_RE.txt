@@ -1,0 +1,137 @@
+Let's try another
+one. So at this point, you understand how
+to find the price. You are surfing the
+document, looking for anything that starts
+with a dollar sign. And if it does start
+with a dollar sign, you're gonna return
+everything to the right of it,
+including the first white space, including
+commas, including numbers, until
+something else happens, and then you stop
+retrieving the item. We have the raw text
+file here for one of them. And so
+naturally, it will find the first dollar sign,
+and it will return the $19,900 that I
+showed you before, which is what's here
+in this file here. As you can see, I've
+been checking this for weeks and making sure
+everything works. So next, we
+need a regular expression for year. And the year,
+you're looking for four-digit
+numbers that start with the
+number 19 or 20. that's what this means
+so you're looking for you have a word boundary
+at the beginning and then you're looking
+for a number that starts with 19 or 20
+and then you are looking for two numbers that
+follow it and that's what this d with a two
+is and then another word boundary so if it
+searches the document it's going to find a
+number that starts with 19 or 20 and it's
+going to return the two digits that come after
+it, and then it will convert it to an
+integer. So let's see how this simple
+listing did before. Pull it up. We're
+going to look for, here's a
+20, right? So if I've, it's actually
+the first word. It starts with 2018. Where I see this
+maybe having a problem is if they
+just did like an apostrophe 18 or
+just 18, right? 18 Jeep Wrangler, 99
+Jeep Wrangler, 02 Jeep Wrangler. You could
+see things formatted this way. This regular
+expression would fail or it would go on to
+the next value, right? Maybe it would go to
+the date posted if we weren't careful. It
+might pull up the date posted if it wasn't in
+the title. So you can see that this regular
+expression is not foolproof, but it's still
+pretty useful I wonder if we could pull up
+some other ones later to see how they do but
+since we're cruising right along here let's
+look at the make and model and I actually think
+this one is hysterical because I thought I
+had written the best regular expression
+and then I started seeing all these funky
+things like contact us or contact information
+pop up for the make and model of the car and
+let's show how this one works right now and
+then let's think about how we might be able
+to make it better so we're looking for a
+capitalized word which we're hoping is the make
+and then we're looking for another capitalized
+word which we're hoping is the model
+so naturally this will work of course it will
+return the first two proper case words
+that are next to each other however um
+it might not work all the time and
+i'll actually open up my table of results
+and show you how this extractor is working
+with this logic and then try to
+give you some ideas about how you might
+make it better. So, for example, we're
+looking for things like Honda Civic or Toyota
+Camry or Ford F-150 and contact information
+seems to come up. The way this works is
+there's a word boundary and then it's returning
+upper and lowercase letters for a word,
+then a space, then it's looking for
+another uppercase letter word followed by, you
+know, upper and lowercase letters and numbers
+afterwards, words, like a Ford F-150 or
+something like that. And so the first one
+that comes back will be the make. The second
+one that comes back will be the model.
+And then we store it. I want to take you
+to our bucket so that we can look at the
+materialized data and have some fun with
+this. So if you go back to your bucket
+and you come to structure, and I think
+it's under datasets, you can open up this
+Listings Master CSB. I'll download over here. We'll pop it open. So
+I've had this running for a couple weeks
+now. Your data will be different than
+my data because your scraper went live
+at a different time. And so what we see here, the price column
+looks okay. One time it didn't
+extract anything. One car might be $50. I don't know if
+that's true. But otherwise, $1.
+This data's not perfect. That's why I
+call it silver data, because we took
+the bronze data and maybe did some
+light searching or formatting. It's either
+bronze or silver. The year looks
+really good. There's even a
+1951 car, and I have seen some old
+-timey cars here. But when it comes to
+the make and model, you can see I've
+got some problems. Contact information.
+Buy here. Hyundai Elantra.
+That one's okay. West Haven. I used to
+live in West Haven. That's a town. Contact
+information. So sometimes we get things
+like a 4350 or a Toyota Camry. That's just a
+function of how they wrote the ad. You can
+imagine if you were on the Craigslist website,
+and I can bring that up in a minute, if you
+started your ad with great deal with capital
+letters, then it might say that the
+car, make, and model is great deal. And then
+it would have the information. So I wonder
+if we go on the website right now, you might
+see some other things. But I'd say it's like 50% data quality here. One other thing, just
+to celebrate how far you've come with your
+scraping, I like to make this plot, the
+price versus the mileage. It has a linear trend.
+You'll need to put it on a log axis but
+if you insert this and make a chart and
+then you click the axis double click
+logarithmic you can see there's a descending
+trend of course as mileage goes up the price
+has to come down so i really like that
+as just like an intuitive thing that
+comes out of the data anyway that is these
+are your first three major regular expressions
+the mileage is more involved, and I
+will make a new video for the three flavors
+of mileage next.

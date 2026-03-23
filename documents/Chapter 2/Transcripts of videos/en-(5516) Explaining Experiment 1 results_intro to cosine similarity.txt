@@ -1,0 +1,110 @@
+Welcome back. So our
+model fit five epics. And what we can do is go
+ahead and we'll filter out movies that we
+haven't seen. That's what this code does.
+And what we're going to do is to predict the new
+movies that we haven't seen. So this user
+movie array is full of movies that our individual
+user, 424, hasn't seen. Note that I hard
+-coded it in there. And we can just
+sort it low to high. And we will say that
+for user 424, we think you will like, you
+know, Primal Fear and South Park and Talented
+Mr. Ripley. And it shows the name of the
+movie and the genre. And the top, those are
+the top recommendations. recommendations and
+then um let's see those are the top or
+sorry that's the top uh ratings from the user
+and then here are the 10 recommendations i
+misspoke there um how does it do it how
+does it find the the closest matches i wanted
+to use toy story as an example because i have
+kids and so here is the learned embedding
+for toy story and you can see that i specified
+a 50-dimensional embedding and these
+are the first five and what i will do is find
+the closest matches with cosine similarity
+i have a little bit more on the math in
+a second but effectively what you're doing
+is you are doing the cosine similarity
+between um uh your target embedding and
+all embeddings and you will return the top
+indices so in this case you know the movie's
+most similar to Toy Story, uh, and yours
+will change because of randomness, but are
+like training day, rent a kid and Highlander.
+And the similarity metric is over there,
+cosine similarity. And I put that frowny
+face in there because you all should be
+getting terrible results at this point. And
+the reason why you're getting terrible
+results is because our model only fit for
+five epics. And so in this next experiment,
+I'll run it for more epics. And what you're
+hoping is that, um, The embeddings are
+improved as the model is learning, and then
+when we do our cosine similarity calculation,
+movies similar to Toy Story like
+Monsters, Inc. or other animated Disney films
+will kind of have the same learned
+embedding. It's possible that our model just
+hasn't learned enough, so you'll see
+throughout my notebook here that Woody will
+go from a frowny face to a smiley face as
+we enhance our model. What is cosine
+similarity? So it's like I think you understand
+at a high level like similar things
+should have similar scores, right? So if
+you have two lists of numbers and they're
+a similar list of numbers, then the
+cosine similarity is probably high. But
+why cosine similarity? Well, it's used because
+you're looking at, and this ties to
+linear algebra, you're looking at vectors
+that point in the same direction. not necessarily
+that they have the same magnitude but that
+you point in the same direction so when I started the
+lecture and I said I have a new best friend
+and it's me it'd be like if me and you are
+watching movies and I tend to be the
+enthusiastic optimist and I rate everything from 3
+.5 to 5 versus you might be a little more
+pessimistic and you'll actually give people
+a 1 and the best movie score that you ever
+gave was a 4 you know um our vector still will
+point in the same direction so if we both
+like toy story and i rated it uh 4.5 and and i
+really liked it and you also like toy story
+but you know you just happen to be like a
+curmudgeon and you only rate things like 3.5
+or 4 or something like that they're still
+pointing in the same direction so even though
+the magnitude is not necessarily the same
+they are pointing in the same direction so what
+we do is we do the dot product of a and
+b for two given movies and then we have the um
+we have the length of a and the length of b
+so that's our magnitude and so the outputs
+come out from negative one to one zero means
+that they're uncorrelated one means that they're
+the same negative one means that
+they're diametrically opposed. And I have an
+example here with the matrix inception and
+the notebook. So matrix and inception are like
+sci-fi thrillers versus the notebook is like
+a romantic comedy. And I'm just showing you here
+the cosine similarity calculation here.
+So for matrix and inception, they point
+in the same direction versus, and you can assume
+that these are learned embeddings versus
+the notebook you know is a rom-com so if
+these are all like you know vectors that are
+like action thriller robots aliens you know
+murder it's like you know they're very high for
+matrix and inception but for the notebook
+they're not and so yeah uh these two
+movies point in the same direction they have
+similar vectors they have similar embeddings when
+we do the similarity of those embeddings
+which are just vectors, we get a high score
+versus for the notebook,
