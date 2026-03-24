@@ -205,7 +205,7 @@ def retrieve_context(question: str, index, chunks: list, embed_model, k: int = 5
         k:           Number of chunks to retrieve
 
     Returns:
-        (context_text, source_list)
+        (context_text, source_list, context_chunks)
     """
     query_vec = embed_model.encode([question])
     query_vec = np.array(query_vec).astype('float32')
@@ -225,7 +225,7 @@ def retrieve_context(question: str, index, chunks: list, embed_model, k: int = 5
 
     context_text = "\n---\n".join(context_parts)
     unique_sources = list(dict.fromkeys(sources))  # deduplicate, preserve order
-    return context_text, unique_sources
+    return context_text, unique_sources, context_parts
 
 
 def generate_answer(question: str, context: str, model, tokenizer, device: str) -> str:
@@ -541,7 +541,7 @@ else:
         with st.spinner("Loading model (first time only)..."):
             model, tokenizer, device = load_llm()
 
-        context_text, sources = retrieve_context(
+        context_text, sources, context_chunks = retrieve_context(
             question, faiss_index, chunks_data, embed_model, k=k_value
         )
 
@@ -574,7 +574,7 @@ else:
                             scores = evaluate_single(
                                 question=question,
                                 answer=answer,
-                                contexts=[context_text],
+                                contexts=context_chunks,
                             )
                         if scores:
                             score_cols = st.columns(len(scores))
@@ -602,7 +602,7 @@ else:
             'question': question,
             'answer': answer,
             'sources': sources,
-            'contexts': [context_text] if isinstance(context_text, str) else context_text,
+            'contexts': context_chunks,
             'k': k_value,
             'time': gen_time,
         })

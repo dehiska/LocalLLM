@@ -95,6 +95,28 @@ def _get_evaluator_embeddings():
         )
 
 
+def _normalize_contexts(contexts) -> list[str]:
+    """Coerce contexts into a clean list of strings for RAGAS."""
+    if contexts is None:
+        return []
+
+    if isinstance(contexts, str):
+        parts = [part.strip() for part in contexts.split("\n---\n") if part.strip()]
+        return parts or [contexts]
+
+    normalized = []
+    for item in contexts:
+        if item is None:
+            continue
+        if isinstance(item, str):
+            normalized.extend(
+                [part.strip() for part in item.split("\n---\n") if part.strip()] or [item]
+            )
+        else:
+            normalized.append(str(item))
+    return normalized
+
+
 def _get_metrics(has_reference: bool = False):
     """
     Return the list of metric instances based on configuration.
@@ -165,7 +187,7 @@ def evaluate_single(question: str, answer: str, contexts: list[str],
     sample = SingleTurnSample(
         user_input=question,
         response=answer,
-        retrieved_contexts=contexts if isinstance(contexts, list) else [contexts],
+        retrieved_contexts=_normalize_contexts(contexts),
         reference=ground_truth or "",
     )
     dataset = EvaluationDataset(samples=[sample])
@@ -216,17 +238,15 @@ def evaluate_batch(qa_pairs: list[dict]) -> dict:
         SingleTurnSample(
             user_input=p["question"],
             response=p["answer"],
-            retrieved_contexts=(
-                p["contexts"] if isinstance(p["contexts"], list)
-                else [p["contexts"]]
-            ),
+            retrieved_contexts=_normalize_contexts(p.get("contexts", [])),
             reference=p.get("ground_truth", ""),
         )
         for p in qa_pairs
     ]
     dataset = EvaluationDataset(samples=samples)
 
-    metrics = _get_metrics()
+    has_reference = any(bool(p.get("ground_truth")) for p in qa_pairs)
+    metrics = _get_metrics(has_reference=has_reference)
     if not metrics:
         return {"note": "No metrics configured."}
 
